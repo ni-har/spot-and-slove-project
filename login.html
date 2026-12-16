@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8FAFC">
+    <title>Sign in | Spot &amp; Solve</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 28px;
+            background: radial-gradient(circle at top, var(--page-glow) 0, var(--soft-white) 54%);
+        }
+        .card {
+            width: min(100%, 440px);
+            padding: 42px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: var(--white);
+            box-shadow: 0 24px 70px var(--shadow-card);
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: var(--white);
+            background: var(--blue);
+        }
+        h1 {
+            margin: 0;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 28px;
+        }
+        .subtitle {
+            margin: 8px 0 24px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            margin: -7px 0 17px;
+        }
+        .forgot-row a {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .forgot-row a:hover { text-decoration: underline; }
+        .field { margin-bottom: 17px; }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--slate);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .input {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            color: var(--slate);
+            background: var(--white);
+        }
+        .input:focus {
+            border-color: var(--blue);
+            outline: 3px solid var(--focus-outline);
+            outline-offset: 2px;
+        }
+        .select {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            appearance: none;
+            color: var(--slate);
+            background-color: var(--white);
+            font-size: 13px;
+        }
+        .select-wrap { position: relative; }
+        .select-wrap::after {
+            position: absolute;
+            top: 19px;
+            right: 15px;
+            width: 8px;
+            height: 8px;
+            transform: rotate(45deg);
+            border-right: 1.5px solid var(--blue);
+            border-bottom: 1.5px solid var(--blue);
+            content: "";
+            pointer-events: none;
+        }
+        .select:focus {
+            border-color: var(--blue);
+            outline: 3px solid var(--focus-outline);
+            outline-offset: 2px;
+        }
+        .button {
+            width: 100%;
+            min-height: 48px;
+            border: 0;
+            border-radius: 10px;
+            color: var(--white);
+            background: var(--blue);
+            font-weight: 800;
+        }
+        .button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--focus-outline-strong);
+            outline-offset: 3px;
+        }
+        .create-link {
+            margin: 18px 0 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+        }
+        .create-link a,
+        .back-link {
+            color: var(--blue);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .create-link a:hover,
+        .back-link:hover { text-decoration: underline; }
+        .back-link {
+            float: right;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 16px; }
+            .card { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <a class="brand" href="index.html" aria-label="Spot and Solve home">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>SPOT &amp; SOLVE</span>
+        </a>
+        <a class="back-link" href="index.html">← Back</a>
+        <h1>Welcome back</h1>
+        <p class="subtitle">Sign in to continue to your account.</p>
+        <form>
+            <div class="field">
+                <label for="account-type">Select your account type</label>
+                <select class="select" id="account-type" name="role">
+                    <option value="civilian" selected>Civilian</option>
+                    <option value="officer">Officer</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="email">Email or username</label>
+                <input class="input" id="email" name="email" type="text" autocomplete="username">
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input class="input" id="password" name="password" type="password" autocomplete="current-password">
+            </div>
+            <div class="forgot-row"><a href="forgot-password.html">Forgot password?</a></div>
+            <button class="button" type="submit">Sign in</button>
+        </form>
+        <p class="create-link">New here? <a href="register.html">Create an account</a></p>
+    </main>
+</body>
+</html>

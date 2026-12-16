@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8FAFC">
+    <title>Spot &amp; Solve</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --radius: 12px;
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 20px;
+            --space-lg: 32px;
+            --space-xl: 64px;
+            --page-width: 1180px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            background: var(--soft-white);
+        }
+
+        button,
+        input { font: inherit; }
+
+        button { cursor: pointer; }
+
+        .view { min-height: 100vh; }
+        .hidden { display: none !important; }
+
+        .welcome-view {
+            min-height: auto;
+            background: var(--soft-white);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(380px, .82fr);
+            align-items: center;
+            width: min(calc(100% - (2 * var(--space-lg))), var(--page-width));
+            min-height: 680px;
+            margin: 0 auto;
+            gap: clamp(var(--space-lg), 6vw, 72px);
+            padding: var(--space-xl) 0;
+        }
+
+        .hero-copy {
+            text-align: left;
+            animation: hero-enter .6s ease-out both;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: 44px;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: var(--radius);
+            color: var(--white);
+            background: var(--blue);
+            box-shadow: 0 10px 24px var(--shadow-brand);
+            font-size: 20px;
+        }
+
+        .hero-kicker {
+            margin: 0 0 var(--space-xs);
+            color: var(--teal);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            margin: 0;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: clamp(3.5rem, 9vw, 7rem);
+            font-weight: 800;
+            letter-spacing: -.075em;
+            line-height: .92;
+        }
+
+        .hero-copy > p {
+            max-width: 610px;
+            margin: var(--space-md) 0 0;
+            color: var(--slate);
+            font-size: 19px;
+            line-height: 1.65;
+        }
+
+        .hero-copy .closing-line {
+            max-width: 590px;
+            margin-top: var(--space-sm);
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .action-button {
+            display: inline-flex;
+            min-height: 52px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-button:focus-visible,
+        .back-button:focus-visible,
+        .text-input:focus-visible,
+        .toggle-password:focus-visible,
+        .submit-button:focus-visible {
+            outline: 3px solid var(--focus-outline-visible);
+            outline-offset: 3px;
+        }
+
+        .report-button {
+            width: auto;
+            padding: 0 24px;
+            border: 0;
+            color: var(--navy-text);
+            background: var(--amber);
+            box-shadow: 0 10px 24px var(--shadow-amber-soft);
+        }
+
+        .report-button:hover {
+            background: var(--amber-hover);
+            box-shadow: 0 14px 28px var(--shadow-amber-strong);
+        }
+
+        .account-button {
+            padding: 10px 0;
+            border: 0;
+            border-bottom: 2px solid var(--blue);
+            border-radius: 0;
+            color: var(--blue);
+            background: transparent;
+            font-weight: 700;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 520px;
+            margin: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--hero-image-background);
+            box-shadow: 0 12px 34px var(--shadow-soft);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center 58%;
+        }
+
+        .trust-strip,
+        .how-it-works,
+        .footer-inner {
+            width: min(calc(100% - (2 * var(--space-lg))), var(--page-width));
+            margin-inline: auto;
+        }
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: var(--space-xl);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--white);
+            box-shadow: 0 12px 34px var(--shadow-soft);
+        }
+
+        .trust-item {
+            min-height: 104px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+            text-align: center;
+        }
+
+        .trust-item + .trust-item {
+            border-left: 1px solid var(--border);
+        }
+
+        .trust-number {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .trust-label {
+            margin-top: var(--space-xs);
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .how-it-works {
+            padding-bottom: var(--space-xl);
+        }
+
+        .section-heading {
+            margin: 0 0 var(--space-md);
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: clamp(26px, 4vw, 38px);
+            letter-spacing: -.04em;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+        }
+
+        .step-card {
+            min-height: 170px;
+            padding: var(--space-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--white);
+            box-shadow: 0 12px 34px var(--shadow-soft);
+        }
+
+        .step-icon {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            margin-bottom: var(--space-md);
+            border-radius: 10px;
+            color: var(--blue);
+            background: var(--soft-blue);
+        }
+
+        .step-card h3 {
+            margin: 0 0 var(--space-xs);
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 18px;
+        }
+
+        .step-card p {
+            margin: 0;
+            color: var(--slate);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            min-height: 112px;
+            gap: var(--space-md);
+            font-size: 13px;
+        }
+
+        .footer-emergency {
+            color: var(--navy-text);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .copyright {
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .login-view {
+            display: grid;
+            place-items: center;
+            padding: var(--space-lg);
+        }
+
+        .login-card {
+            position: relative;
+            width: min(100%, 440px);
+            padding: 42px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: var(--white);
+            box-shadow: 0 24px 70px var(--shadow-card);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-bottom: 24px;
+            padding: 0;
+            border: 0;
+            color: var(--muted);
+            background: transparent;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .login-card h2 {
+            margin: 0;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 28px;
+            letter-spacing: -.8px;
+        }
+
+        .subtitle {
+            margin: var(--space-xs) 0 26px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        fieldset {
+            min-width: 0;
+            margin: 0 0 22px;
+            padding: 0;
+            border: 0;
+        }
+
+        legend,
+        .field-label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            color: var(--slate);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xs);
+        }
+
+        .role { position: relative; }
+        .role input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        .role label {
+            display: flex;
+            min-height: 76px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .role-icon { font-size: 19px; line-height: 1; }
+
+        .role input:checked + label {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--soft-blue);
+            box-shadow: inset 0 0 0 1px var(--blue);
+        }
+
+        .role input:focus-visible + label {
+            outline: 3px solid var(--focus-outline-visible);
+            outline-offset: 3px;
+        }
+
+        .field { margin-bottom: 17px; }
+        .input-wrap { position: relative; }
+
+        .text-input {
+            width: 100%;
+            height: 47px;
+            padding: 0 13px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            outline: 0;
+            color: var(--slate);
+            background: var(--white);
+            font-size: 13px;
+        }
+
+        .text-input::placeholder { color: var(--placeholder); }
+        .text-input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .input-wrap .text-input { padding-right: 65px; }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            padding: 5px;
+            transform: translateY(-50%);
+            border: 0;
+            color: var(--blue);
+            background: transparent;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 2px 0 21px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .remember input {
+            width: 14px;
+            height: 14px;
+            margin: 0;
+            accent-color: var(--blue);
+        }
+
+        .forgot-link {
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover { text-decoration: underline; }
+
+        .submit-button {
+            width: 100%;
+            height: 47px;
+            border: 0;
+            border-radius: 10px;
+            color: var(--white);
+            background: var(--blue);
+            box-shadow: 0 8px 18px var(--shadow-brand);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .submit-button:hover { background: var(--blue-hover); }
+
+        .notice {
+            display: none;
+            margin: 14px 0 0;
+            padding: 11px 12px;
+            border: 1px solid var(--success-border);
+            border-radius: var(--radius);
+            color: var(--success-text);
+            background: var(--success-background);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .notice.visible { display: block; }
+
+        @keyframes hero-enter {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                width: min(calc(100% - (2 * var(--space-md))), 680px);
+                min-height: auto;
+                gap: var(--space-lg);
+                padding: 40px 0 var(--space-lg);
+            }
+
+            .hero-copy { width: 100%; }
+            .brand { margin-bottom: var(--space-lg); }
+            .hero h1 { font-size: clamp(3.5rem, 18vw, 6.5rem); }
+            .hero-image { height: min(56vw, 440px); }
+        }
+
+        @media (max-width: 640px) {
+            .hero-actions { align-items: flex-start; flex-direction: column; }
+            .report-button { width: 100%; }
+            .account-button { min-height: 44px; }
+            .trust-strip,
+            .steps { grid-template-columns: 1fr; }
+            .trust-strip { margin-bottom: 48px; }
+            .trust-item + .trust-item {
+                border-left: 0;
+                border-top: 1px solid var(--border);
+            }
+            .steps { gap: var(--space-sm); }
+            .step-card { min-height: 150px; }
+            .footer-inner {
+                grid-template-columns: 1fr;
+                min-height: 170px;
+                padding: var(--space-md) 0;
+                text-align: left;
+            }
+            .footer-emergency,
+            .copyright { text-align: left; }
+            .login-view { padding: 16px; }
+            .login-card { padding: 32px 24px; }
+        }
+
+        @media (max-width: 390px) {
+            .hero {
+                width: calc(100% - (2 * var(--space-md)));
+            }
+            .hero h1 { font-size: 3.5rem; }
+            .hero-copy > p { font-size: 18px; }
+            .hero-image { height: 340px; }
+            .role label { font-size: 10px; }
+            .login-card { padding: 28px 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-copy { animation: none; }
+            .action-button { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main id="welcome-view" class="view welcome-view">
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-copy">
+                <div class="brand" aria-label="Spot and Solve">
+                    <div class="brand-mark" aria-hidden="true">S</div>
+                    <span>Spot &amp; Solve</span>
+                </div>
+                <p class="hero-kicker">Welcome to Spot &amp; Solve</p>
+                <h1 id="hero-heading">SPEAK.</h1>
+                <p>
+                    <strong>Your street. Your voice. Your city.</strong><br>
+                    See a problem? <strong>Spot it</strong>, <strong>report it</strong>, and watch it get <strong>solved</strong>.
+                </p>
+                <p class="closing-line">
+                    Every pothole fixed, every light repaired, starts with one person who cared enough to speak up.
+                </p>
+                <div class="hero-actions">
+                    <a class="action-button report-button" id="report-button" href="register.html">Report a problem</a>
+                    <a class="action-button account-button" id="account-button" href="login.html">I already have an account</a>
+                </div>
+            </div>
+
+            <figure class="hero-image">
+                <img src="assets/city-hero.jpg" alt="Busy city street with vehicles, pedestrians and buildings">
+            </figure>
+        </section>
+
+        <section class="trust-strip" aria-label="Community impact" id="trust-strip"></section>
+
+        <section class="how-it-works" aria-labelledby="how-heading">
+            <h2 class="section-heading" id="how-heading">How it works</h2>
+            <div class="steps">
+                <article class="step-card">
+                    <div class="step-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 21s7-5.1 7-12A7 7 0 1 0 5 9c0 6.9 7 12 7 12Z" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>1. Spot it</h3>
+                    <p>Notice a civic issue in your neighbourhood.</p>
+                </article>
+                <article class="step-card">
+                    <div class="step-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 20V7l8-3 8 3v13H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M9 20v-6h6v6M8 8h8" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>2. Report it</h3>
+                    <p>Share the location and a clear description.</p>
+                </article>
+                <article class="step-card">
+                    <div class="step-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 12a8 8 0 1 1-2.34-5.66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="m16 6 2 2 3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>3. Track it</h3>
+                    <p>Follow progress until the issue is resolved.</p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div>Helpline: <strong>1800-000-000</strong></div>
+                <div class="footer-emergency">Emergency? Call 112, do not use this app</div>
+                <div class="copyright">&copy; 2026 Spot &amp; Solve</div>
+            </div>
+        </footer>
+    </main>
+
+    <main id="login-view" class="view login-view hidden">
+        <section class="login-card" aria-labelledby="login-heading">
+            <button class="back-button" id="back-button" type="button" aria-label="Back to welcome page">
+                <span aria-hidden="true">←</span> Back
+            </button>
+            <h2 id="login-heading" tabindex="-1">Welcome back</h2>
+            <p class="subtitle">Sign in to continue to your account.</p>
+
+            <form id="login-form" action="/login" method="post">
+                <fieldset>
+                    <legend>Select your account type</legend>
+                    <div class="roles">
+                        <div class="role">
+                            <input type="radio" id="civilian" name="role" value="civilian" checked required>
+                            <label for="civilian"><span class="role-icon" aria-hidden="true">👤</span>Civilian</label>
+                        </div>
+                        <div class="role">
+                            <input type="radio" id="officer" name="role" value="officer">
+                            <label for="officer"><span class="role-icon" aria-hidden="true">🛡️</span>Officer</label>
+                        </div>
+                        <div class="role">
+                            <input type="radio" id="admin" name="role" value="admin">
+                            <label for="admin"><span class="role-icon" aria-hidden="true">⚙️</span>Admin</label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="field">
+                    <label class="field-label" for="username">Email or username</label>
+                    <input class="text-input" type="text" id="username" name="username" placeholder="you@example.com" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label class="field-label" for="password">Password</label>
+                    <div class="input-wrap">
+                        <input class="text-input" type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button class="toggle-password" id="toggle-password" type="button" aria-controls="password" aria-pressed="false">Show</button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="remember"><input type="checkbox" name="remember"> Remember me</label>
+                    <a class="forgot-link" href="/forgot-password">Forgot password?</a>
+                </div>
+                <button class="submit-button" type="submit">Sign in</button>
+                <p class="notice" id="form-notice" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        // Change placeholder counters here.
+        const counters = [
+            { number: "128", label: "complaints reported" },
+            { number: "94", label: "solved" },
+            { number: "4", label: "departments" }
+        ];
+
+        const trustStrip = document.querySelector("#trust-strip");
+        trustStrip.innerHTML = counters.map(({ number, label }) => `
+            <div class="trust-item">
+                <span class="trust-number">${number}</span>
+                <span class="trust-label">${label}</span>
+            </div>
+        `).join("");
+
+        const welcomeView = document.querySelector("#welcome-view");
+        const loginView = document.querySelector("#login-view");
+        const reportButton = document.querySelector("#report-button");
+        const accountButton = document.querySelector("#account-button");
+        const backButton = document.querySelector("#back-button");
+        const passwordInput = document.querySelector("#password");
+        const passwordToggle = document.querySelector("#toggle-password");
+        const loginForm = document.querySelector("#login-form");
+        const formNotice = document.querySelector("#form-notice");
+
+        function showLogin() {
+            welcomeView.classList.add("hidden");
+            loginView.classList.remove("hidden");
+            document.querySelector("#login-heading").focus();
+            window.scrollTo(0, 0);
+        }
+
+        function showWelcome() {
+            loginView.classList.add("hidden");
+            welcomeView.classList.remove("hidden");
+            reportButton.focus();
+            window.scrollTo(0, 0);
+        }
+
+        // The report and account links use register.html and login.html.
+        backButton.addEventListener("click", showWelcome);
+
+        passwordToggle.addEventListener("click", () => {
+            const showPassword = passwordInput.type === "password";
+            passwordInput.type = showPassword ? "text" : "password";
+            passwordToggle.textContent = showPassword ? "Hide" : "Show";
+            passwordToggle.setAttribute("aria-pressed", String(showPassword));
+        });
+
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const selectedRole = new FormData(loginForm).get("role");
+            const roleName = selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1);
+            formNotice.textContent = `${roleName} sign-in is ready to connect. Add a secure backend to verify credentials and role permissions.`;
+            formNotice.classList.add("visible");
+        });
+    </script>
+</body>
+</html>

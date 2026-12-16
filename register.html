@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8FAFC">
+    <title>Create account | Spot &amp; Solve</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #172554;
+            --slate: #1E293B;
+            --blue: #2563EB;
+            --teal: #0F9D8A;
+            --amber: #F59E0B;
+            --soft-blue: #EFF6FF;
+            --soft-white: #F8FAFC;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --white: #FFFFFF;
+            --danger: #B91C1C;
+            --shadow: 0 24px 70px rgba(30, 41, 59, .10);
+            --radius: 12px;
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 20px;
+            --space-lg: 32px;
+            font-family: Inter, sans-serif;
+            color: var(--slate);
+            background: var(--soft-white);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            background: radial-gradient(circle at top, #EEF5FF 0, var(--soft-white) 54%);
+        }
+
+        button, input, select { font: inherit; }
+        button, select { cursor: pointer; }
+
+        .page {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: var(--space-lg);
+        }
+
+        .card {
+            width: min(100%, 520px);
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 26px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--navy);
+            font-family: Poppins, sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: var(--radius);
+            color: var(--white);
+            background: var(--blue);
+        }
+
+        .back-link,
+        .text-link {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover,
+        .text-link:hover { text-decoration: underline; }
+
+        h1, h2 {
+            margin: 0;
+            color: var(--navy);
+            font-family: Poppins, sans-serif;
+        }
+
+        h1 { font-size: 28px; letter-spacing: -.6px; }
+        h2 { font-size: 24px; }
+
+        .intro {
+            margin: 8px 0 24px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        fieldset {
+            margin: 0 0 20px;
+            padding: 0;
+            border: 0;
+        }
+
+        legend,
+        .field-label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            color: var(--slate);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(37, 99, 235, .25);
+            outline-offset: 3px;
+        }
+
+        .role-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M2 2l4 4 4-4' fill='none' stroke='%232563EB' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-position: right 13px center;
+            background-repeat: no-repeat;
+        }
+
+        .role-note {
+            min-height: 38px;
+            margin: var(--space-sm) 0 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #334155;
+            background: #F1F5F9;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .field { margin-bottom: 17px; }
+
+        .input,
+        .select {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            outline: 0;
+            color: var(--slate);
+            background: var(--white);
+            font-size: 13px;
+        }
+
+        .input:focus,
+        .select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+        }
+
+        .input[aria-invalid="true"],
+        .select[aria-invalid="true"] {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(185, 28, 28, .10);
+        }
+
+        .password-wrap { position: relative; }
+        .password-wrap .input { padding-right: 68px; }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            padding: 6px;
+            transform: translateY(-50%);
+            border: 0;
+            color: var(--blue);
+            background: transparent;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .error {
+            min-height: 16px;
+            margin: 5px 0 0;
+            color: var(--danger);
+            font-size: 11px;
+            line-height: 1.35;
+        }
+
+        .strength-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-top: 7px;
+        }
+
+        .strength-bar {
+            height: 5px;
+            flex: 1;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #E2E8F0;
+        }
+
+        .strength-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--danger);
+            transition: width .18s ease, background .18s ease;
+        }
+
+        .strength-label {
+            min-width: 48px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .conditional { display: none; }
+        .conditional.visible { display: block; }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-xs);
+            margin: 3px 0 17px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .terms input {
+            width: 16px;
+            height: 16px;
+            margin: 2px 0 0;
+            flex: 0 0 auto;
+            accent-color: var(--blue);
+        }
+
+        .primary-button {
+            width: 100%;
+            min-height: 48px;
+            border: 0;
+            border-radius: 10px;
+            color: var(--white);
+            background: var(--blue);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, .18);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .primary-button:hover { background: #1D4ED8; }
+
+        .signin-link {
+            margin: 18px 0 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .step { display: none; }
+        .step.active { display: block; }
+
+        .verify-email {
+            margin: 16px 0 8px;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .demo-banner {
+            margin: 16px 0;
+            padding: 11px 12px;
+            border: 1px solid #FDE68A;
+            border-radius: 10px;
+            color: #713F12;
+            background: #FEF3C7;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .code-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: var(--space-xs);
+            margin: 22px 0 18px;
+        }
+
+        .code-input {
+            width: 100%;
+            height: 56px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            color: var(--navy);
+            background: var(--white);
+            text-align: center;
+            font-family: Poppins, sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .code-input[aria-invalid="true"] { border-color: var(--danger); }
+
+        .verify-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            margin-top: 16px;
+        }
+
+        .secondary-button {
+            min-height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--slate);
+            background: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .secondary-button:disabled {
+            color: var(--muted);
+            cursor: not-allowed;
+            opacity: .65;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            display: grid;
+            place-items: center;
+            margin: 8px 0 18px;
+            border-radius: 50%;
+            color: var(--white);
+            background: var(--teal);
+            font-size: 30px;
+        }
+
+        .success-note {
+            margin: 12px 0 22px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 640px) {
+            .page { padding: 16px; place-items: start center; }
+            .card { padding: 28px 20px; border-radius: 18px; }
+            .card-header { align-items: flex-start; }
+            .brand { font-size: 13px; }
+            .brand-mark { width: 38px; height: 38px; }
+        }
+
+        @media (max-width: 390px) {
+            .code-row { gap: 5px; }
+            .code-input { height: 52px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { scroll-behavior: auto !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="card" aria-label="Spot and Solve account registration">
+            <div class="card-header">
+                <a class="brand" href="index.html" aria-label="Spot and Solve home">
+                    <span class="brand-mark" aria-hidden="true">S</span>
+                    <span>SPOT &amp; SOLVE</span>
+                </a>
+                <a class="back-link" href="index.html">← Back</a>
+            </div>
+
+            <section class="step active" id="form-step" aria-labelledby="create-heading">
+                <h1 id="create-heading">Create your account</h1>
+                <p class="intro">Join your community and help improve the place you live.</p>
+
+                <form id="register-form" novalidate>
+                    <fieldset>
+                        <legend>Select your account type</legend>
+                        <select class="select role-select" id="account-type" name="role">
+                            <option value="civilian" selected>Civilian</option>
+                            <option value="officer">Officer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <p class="role-note" id="role-note" aria-live="polite">Ready after email verification.</p>
+                    </fieldset>
+
+                    <div class="field">
+                        <label class="field-label" for="full-name">Full name</label>
+                        <input class="input" id="full-name" name="fullName" type="text" autocomplete="name">
+                        <p class="error" id="full-name-error"></p>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="email">Email address</label>
+                        <input class="input" id="email" name="email" type="email" autocomplete="email">
+                        <p class="error" id="email-error"></p>
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="mobile">Mobile number <span>(optional)</span></label>
+                        <input class="input" id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel">
+                        <p class="error" id="mobile-error"></p>
+                    </div>
+
+                    <div class="conditional" id="officer-fields">
+                        <div class="field">
+                            <label class="field-label" for="department">Department</label>
+                            <select class="select" id="department" name="department">
+                                <option value="">Select department</option>
+                                <option>Roads and potholes</option>
+                                <option>Water supply</option>
+                                <option>Sanitation and garbage</option>
+                                <option>Street lighting</option>
+                            </select>
+                            <p class="error" id="department-error"></p>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="employee-id">Employee ID</label>
+                            <input class="input" id="employee-id" name="employeeId" type="text">
+                            <p class="error" id="employee-id-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="conditional" id="admin-fields">
+                        <div class="field">
+                            <label class="field-label" for="invite-code">Invite code</label>
+                            <input class="input" id="invite-code" name="inviteCode" type="text" autocomplete="off">
+                            <p class="error" id="invite-code-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="password">Password</label>
+                        <div class="password-wrap">
+                            <input class="input" id="password" name="password" type="password" autocomplete="new-password">
+                            <button class="toggle-password" type="button" data-toggle="password" aria-controls="password" aria-pressed="false">Show</button>
+                        </div>
+                        <div class="strength-row" aria-live="polite">
+                            <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+                            <span class="strength-label" id="strength-label">Weak</span>
+                        </div>
+                        <p class="error" id="password-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="confirm-password">Confirm password</label>
+                        <div class="password-wrap">
+                            <input class="input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password">
+                            <button class="toggle-password" type="button" data-toggle="confirm-password" aria-controls="confirm-password" aria-pressed="false">Show</button>
+                        </div>
+                        <p class="error" id="confirm-password-error"></p>
+                    </div>
+
+                    <label class="terms">
+                        <input id="terms" name="terms" type="checkbox">
+                        <span>I agree to the terms and privacy policy.</span>
+                    </label>
+                    <p class="error" id="terms-error"></p>
+
+                    <button class="primary-button" type="submit">Create account</button>
+                    <p class="signin-link">Already have an account? <a class="text-link" href="login.html">Sign in</a></p>
+                </form>
+            </section>
+
+            <section class="step" id="verify-step" aria-labelledby="verify-heading">
+                <h2 id="verify-heading">Check your email</h2>
+                <p class="verify-email" id="verify-email"></p>
+                <p class="intro">Enter the six-digit code we sent to your email.</p>
+                <div class="demo-banner" id="demo-banner" hidden></div>
+                <div class="code-row" id="code-row" aria-label="Six-digit verification code">
+                    <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+                    <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                    <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                    <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                    <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                    <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                </div>
+                <p class="error" id="code-error" aria-live="polite"></p>
+                <button class="primary-button" id="verify-button" type="button">Verify email</button>
+                <div class="verify-actions">
+                    <button class="secondary-button" id="resend-button" type="button" disabled>Resend code</button>
+                    <a class="text-link" href="#" id="change-email">Change email</a>
+                </div>
+            </section>
+
+            <section class="step" id="success-step" aria-labelledby="success-heading">
+                <div class="success-icon" aria-hidden="true">✓</div>
+                <h2 id="success-heading">Email verified</h2>
+                <p class="success-note" id="success-note"></p>
+                <a class="primary-button" id="signin-button" href="login.html" style="display:grid;place-items:center;text-decoration:none;">Go to sign in</a>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        // DEMO_MODE only simulates email delivery. Never use browser code comparison in production.
+        const DEMO_MODE = true;
+
+        // SECURITY NOTE: The server must enforce roles. Civilian self-registration
+        // is active only after verification; Officer and Admin registrations stay
+        // pending. Invite codes must be checked on the server.
+        // Never store or log plain-text passwords.
+
+        const form = document.querySelector("#register-form");
+        const roleSelect = document.querySelector("#account-type");
+        const roleNote = document.querySelector("#role-note");
+        const officerFields = document.querySelector("#officer-fields");
+        const adminFields = document.querySelector("#admin-fields");
+        const password = document.querySelector("#password");
+        const confirmPassword = document.querySelector("#confirm-password");
+        const strengthFill = document.querySelector("#strength-fill");
+        const strengthLabel = document.querySelector("#strength-label");
+        const codeInputs = [...document.querySelectorAll(".code-input")];
+        const resendButton = document.querySelector("#resend-button");
+        const demoBanner = document.querySelector("#demo-banner");
+        let selectedRole = "civilian";
+        let generatedDemoCode = "";
+        let resendTimer = null;
+        let resendSeconds = 30;
+
+        function setError(id, message) {
+            const input = document.querySelector(`#${id}`);
+            const error = document.querySelector(`#${id}-error`);
+            input.setAttribute("aria-invalid", message ? "true" : "false");
+            if (error) error.textContent = message;
+        }
+
+        function updateRole() {
+            selectedRole = roleSelect.value;
+            officerFields.classList.toggle("visible", selectedRole === "officer");
+            adminFields.classList.toggle("visible", selectedRole === "admin");
+            roleNote.textContent = selectedRole === "civilian"
+                ? "Ready after email verification."
+                : selectedRole === "officer"
+                    ? "Reviewed by an admin before activation."
+                    : "Needs an invite code and is reviewed before activation.";
+        }
+
+        roleSelect.addEventListener("change", updateRole);
+        updateRole();
+
+        document.querySelectorAll("[data-toggle]").forEach(button => {
+            button.addEventListener("click", () => {
+                const input = document.querySelector(`#${button.dataset.toggle}`);
+                const show = input.type === "password";
+                input.type = show ? "text" : "password";
+                button.textContent = show ? "Hide" : "Show";
+                button.setAttribute("aria-pressed", String(show));
+            });
+        });
+
+        function strengthScore(value) {
+            if (!value) return { score: 0, label: "Weak", color: "#B91C1C" };
+            let score = 0;
+            if (value.length >= 8) score++;
+            if (/[A-Za-z]/.test(value) && /\d/.test(value)) score++;
+            if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
+            if (/[^A-Za-z0-9]/.test(value)) score++;
+            const levels = [
+                { label: "Weak", color: "#B91C1C" },
+                { label: "Fair", color: "#D97706" },
+                { label: "Good", color: "#2563EB" },
+                { label: "Strong", color: "#0F9D8A" }
+            ];
+            const index = Math.min(score, 3);
+            return { score, label: levels[index].label, color: levels[index].color };
+        }
+
+        password.addEventListener("input", () => {
+            const result = strengthScore(password.value);
+            strengthFill.style.width = `${Math.max(12, result.score * 25)}%`;
+            strengthFill.style.background = result.color;
+            strengthLabel.textContent = result.label;
+        });
+
+        function showStep(id) {
+            document.querySelectorAll(".step").forEach(step => step.classList.remove("active"));
+            document.querySelector(id).classList.add("active");
+        }
+
+        // Placeholder: real implementation creates the account/server session,
+        // stores only a hashed verification code with an expiry, and emails the code.
+        async function sendVerificationCode(email) {
+            if (!DEMO_MODE) {
+                throw new Error("Server verification endpoint is not configured.");
+            }
+            generatedDemoCode = String(Math.floor(100000 + Math.random() * 900000));
+            demoBanner.hidden = false;
+            demoBanner.textContent = `DEMO MODE: generated verification code is ${generatedDemoCode}`;
+            startResendCountdown();
+            return { success: true, email };
+        }
+
+        // Placeholder: real implementation sends the code to the server and verifies
+        // it there against a hashed, unexpired record; never compare it in browser.
+        async function checkVerificationCode(code) {
+            if (!DEMO_MODE) {
+                throw new Error("Server verification endpoint is not configured.");
+            }
+            await new Promise(resolve => setTimeout(resolve, 150));
+            return code === generatedDemoCode;
+        }
+
+        function startResendCountdown() {
+            clearInterval(resendTimer);
+            resendSeconds = 30;
+            resendButton.disabled = true;
+            resendButton.textContent = `Resend code (${resendSeconds}s)`;
+            resendTimer = setInterval(() => {
+                resendSeconds--;
+                resendButton.textContent = resendSeconds > 0 ? `Resend code (${resendSeconds}s)` : "Resend code";
+                if (resendSeconds <= 0) {
+                    clearInterval(resendTimer);
+                    resendButton.disabled = false;
+                }
+            }, 1000);
+        }
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            const name = document.querySelector("#full-name");
+            const email = document.querySelector("#email");
+            const mobile = document.querySelector("#mobile");
+            const department = document.querySelector("#department");
+            const employeeId = document.querySelector("#employee-id");
+            const inviteCode = document.querySelector("#invite-code");
+            const terms = document.querySelector("#terms");
+            let firstInvalid = null;
+
+            const setFieldError = (input, id, message) => {
+                setError(id, message);
+                if (message && !firstInvalid) firstInvalid = input;
+            };
+
+            setFieldError(name, "full-name", name.value.trim() ? "" : "Enter your full name.");
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            setFieldError(email, "email", emailPattern.test(email.value.trim()) ? "" : "Enter a valid email, like name@example.com.");
+
+            setFieldError(
+                mobile,
+                "mobile",
+                mobile.value === "" || /^\d{10}$/.test(mobile.value) ? "" : "Mobile number must be exactly 10 digits."
+            );
+
+            if (selectedRole === "officer") {
+                setFieldError(department, "department", department.value ? "" : "Select your department.");
+                setFieldError(employeeId, "employee-id", employeeId.value.trim() ? "" : "Enter your employee ID.");
+            } else {
+                setError("department", "");
+                setError("employee-id", "");
+            }
+
+            if (selectedRole === "admin") {
+                setFieldError(inviteCode, "invite-code", inviteCode.value.trim() ? "" : "Enter your invite code.");
+            } else {
+                setError("invite-code", "");
+            }
+
+            const passwordValid = password.value.length >= 8 && /[A-Za-z]/.test(password.value) && /\d/.test(password.value);
+            setFieldError(password, "password", passwordValid ? "" : "Password must have at least 8 characters, one letter and one number.");
+            setFieldError(confirmPassword, "confirm-password", confirmPassword.value === password.value && confirmPassword.value ? "" : "Passwords do not match.");
+
+            setError("terms", terms.checked ? "" : "Accept the terms and privacy policy.");
+            terms.setAttribute("aria-invalid", terms.checked ? "false" : "true");
+            if (!terms.checked && !firstInvalid) firstInvalid = terms;
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return;
+            }
+
+            try {
+                await sendVerificationCode(email.value.trim());
+                document.querySelector("#verify-email").textContent = email.value.trim();
+                codeInputs.forEach(input => { input.value = ""; input.setAttribute("aria-invalid", "false"); });
+                showStep("#verify-step");
+                codeInputs[0].focus();
+            } catch (error) {
+                setError("email", error.message);
+            }
+        });
+
+        codeInputs.forEach((input, index) => {
+            input.addEventListener("input", () => {
+                input.value = input.value.replace(/\D/g, "").slice(-1);
+                if (input.value && index < codeInputs.length - 1) codeInputs[index + 1].focus();
+            });
+
+            input.addEventListener("keydown", event => {
+                if (event.key === "Backspace" && !input.value && index > 0) codeInputs[index - 1].focus();
+            });
+
+            input.addEventListener("paste", event => {
+                event.preventDefault();
+                const digits = event.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+                digits.split("").forEach((digit, digitIndex) => {
+                    if (codeInputs[digitIndex]) codeInputs[digitIndex].value = digit;
+                });
+                codeInputs[Math.min(digits.length, 6) - 1]?.focus();
+            });
+        });
+
+        document.querySelector("#verify-button").addEventListener("click", async () => {
+            const code = codeInputs.map(input => input.value).join("");
+            if (code.length !== 6) {
+                document.querySelector("#code-error").textContent = "Enter all six digits.";
+                codeInputs.forEach(input => input.setAttribute("aria-invalid", "true"));
+                codeInputs.find(input => !input.value)?.focus();
+                return;
+            }
+
+            const verified = await checkVerificationCode(code);
+            if (!verified) {
+                document.querySelector("#code-error").textContent = "That code is incorrect. Try again.";
+                codeInputs.forEach(input => input.setAttribute("aria-invalid", "true"));
+                codeInputs[0].focus();
+                return;
+            }
+
+            if (selectedRole === "civilian") {
+                document.querySelector("#success-heading").textContent = "Email verified";
+                document.querySelector("#success-note").textContent = "Email verified, sign in to report your first problem.";
+            } else {
+                document.querySelector("#success-heading").textContent = "Email verified, approval pending";
+                document.querySelector("#success-note").textContent = "Email verified, approval pending. An admin will review your account before activation.";
+            }
+            showStep("#success-step");
+            document.querySelector("#signin-button").focus();
+        });
+
+        resendButton.addEventListener("click", () => {
+            sendVerificationCode(document.querySelector("#verify-email").textContent);
+        });
+
+        document.querySelector("#change-email").addEventListener("click", event => {
+            event.preventDefault();
+            showStep("#form-step");
+            document.querySelector("#email").focus();
+        });
+
+        document.querySelector("#mobile").addEventListener("input", event => {
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 10);
+        });
+    </script>
+</body>
+</html>
