@@ -5,22 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F8FAFC">
     <title>Spot &amp; Solve</title>
+    <link rel="stylesheet" href="theme.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --navy: #172554;
-            --navy-text: #1E293B;
-            --blue: #2563EB;
-            --teal: #0F9D8A;
-            --amber: #F59E0B;
-            --soft-white: #F8FAFC;
-            --slate: #1E293B;
-            --muted: #64748B;
-            --border: #E2E8F0;
-            --white: #FFFFFF;
-            --shadow: 0 12px 34px rgba(30, 41, 59, .09);
             --radius: 12px;
             --space-xs: 8px;
             --space-sm: 12px;
@@ -28,12 +18,6 @@
             --space-lg: 32px;
             --space-xl: 64px;
             --page-width: 1180px;
-
-            font-family: Inter, sans-serif;
-            color: var(--slate);
-            background: var(--soft-white);
-            font-synthesis: none;
-            text-rendering: optimizeLegibility;
         }
 
         * { box-sizing: border-box; }
@@ -80,7 +64,7 @@
             gap: var(--space-sm);
             margin-bottom: 44px;
             color: var(--navy);
-            font-family: Poppins, sans-serif;
+            font-family: var(--font-heading);
             font-size: 16px;
             font-weight: 800;
         }
@@ -93,7 +77,7 @@
             border-radius: var(--radius);
             color: var(--white);
             background: var(--blue);
-            box-shadow: 0 10px 24px rgba(37, 99, 235, .18);
+            box-shadow: 0 10px 24px var(--shadow-brand);
             font-size: 20px;
         }
 
@@ -107,7 +91,7 @@
         .hero h1 {
             margin: 0;
             color: var(--navy);
-            font-family: Poppins, sans-serif;
+            font-family: var(--font-heading);
             font-size: clamp(3.5rem, 9vw, 7rem);
             font-weight: 800;
             letter-spacing: -.075em;
@@ -155,7 +139,7 @@
         .text-input:focus-visible,
         .toggle-password:focus-visible,
         .submit-button:focus-visible {
-            outline: 3px solid rgba(37, 99, 235, .28);
+            outline: 3px solid var(--focus-outline-visible);
             outline-offset: 3px;
         }
 
@@ -165,12 +149,12 @@
             border: 0;
             color: var(--navy-text);
             background: var(--amber);
-            box-shadow: 0 10px 24px rgba(245, 158, 11, .2);
+            box-shadow: 0 10px 24px var(--shadow-amber-soft);
         }
 
         .report-button:hover {
-            background: #EAA00A;
-            box-shadow: 0 14px 28px rgba(245, 158, 11, .25);
+            background: var(--amber-hover);
+            box-shadow: 0 14px 28px var(--shadow-amber-strong);
         }
 
         .account-button {
@@ -189,8 +173,8 @@
             margin: 0;
             overflow: hidden;
             border-radius: 20px;
-            background: #DDE6EC;
-            box-shadow: var(--shadow);
+            background: var(--hero-image-background);
+            box-shadow: 0 12px 34px var(--shadow-soft);
         }
 
         .hero-image img {
@@ -216,7 +200,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             background: var(--white);
-            box-shadow: var(--shadow);
+            box-shadow: 0 12px 34px var(--shadow-soft);
         }
 
         .trust-item {
@@ -235,7 +219,7 @@
 
         .trust-number {
             color: var(--navy);
-            font-family: Poppins, sans-serif;
+            font-family: var(--font-heading);
             font-size: 28px;
             font-weight: 800;
             line-height: 1;
@@ -255,7 +239,7 @@
         .section-heading {
             margin: 0 0 var(--space-md);
             color: var(--navy);
-            font-family: Poppins, sans-serif;
+            font-family: var(--font-heading);
             font-size: clamp(26px, 4vw, 38px);
             letter-spacing: -.04em;
         }
@@ -272,7 +256,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             background: var(--white);
-            box-shadow: var(--shadow);
+            box-shadow: 0 12px 34px var(--shadow-soft);
         }
 
         .step-icon {
@@ -283,13 +267,13 @@
             margin-bottom: var(--space-md);
             border-radius: 10px;
             color: var(--blue);
-            background: #EFF6FF;
+            background: var(--soft-blue);
         }
 
         .step-card h3 {
             margin: 0 0 var(--space-xs);
             color: var(--navy);
-            font-family: Poppins, sans-serif;
+            font-family: var(--font-heading);
             font-size: 18px;
         }
 
@@ -338,7 +322,7 @@
             border: 1px solid var(--border);
             border-radius: 24px;
             background: var(--white);
-            box-shadow: 0 24px 70px rgba(30, 41, 59, .1);
+            box-shadow: 0 24px 70px var(--shadow-card);
         }
 
         .back-button {
@@ -357,7 +341,7 @@
         .login-card h2 {
             margin: 0;
             color: var(--navy);
-            font-family: Poppins, sans-serif;
+            font-family: var(--font-heading);
             font-size: 28px;
             letter-spacing: -.8px;
         }
@@ -419,12 +403,12 @@
         .role input:checked + label {
             border-color: var(--blue);
             color: var(--blue);
-            background: #EFF6FF;
+            background: var(--soft-blue);
             box-shadow: inset 0 0 0 1px var(--blue);
         }
 
         .role input:focus-visible + label {
-            outline: 3px solid rgba(37, 99, 235, .28);
+            outline: 3px solid var(--focus-outline-visible);
             outline-offset: 3px;
         }
 
@@ -435,7 +419,7 @@
             width: 100%;
             height: 47px;
             padding: 0 13px;
-            border: 1px solid #CBD5E1;
+            border: 1px solid var(--input-border);
             border-radius: 10px;
             outline: 0;
             color: var(--slate);
@@ -443,10 +427,10 @@
             font-size: 13px;
         }
 
-        .text-input::placeholder { color: #94A3B8; }
+        .text-input::placeholder { color: var(--placeholder); }
         .text-input:focus {
             border-color: var(--blue);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+            box-shadow: 0 0 0 3px var(--focus-ring);
         }
 
         .input-wrap .text-input { padding-right: 65px; }
@@ -503,21 +487,21 @@
             border-radius: 10px;
             color: var(--white);
             background: var(--blue);
-            box-shadow: 0 8px 18px rgba(37, 99, 235, .18);
+            box-shadow: 0 8px 18px var(--shadow-brand);
             font-size: 13px;
             font-weight: 800;
         }
 
-        .submit-button:hover { background: #1D4ED8; }
+        .submit-button:hover { background: var(--blue-hover); }
 
         .notice {
             display: none;
             margin: 14px 0 0;
             padding: 11px 12px;
-            border: 1px solid #A7F3D0;
+            border: 1px solid var(--success-border);
             border-radius: var(--radius);
-            color: #065F46;
-            background: #ECFDF5;
+            color: var(--success-text);
+            background: var(--success-background);
             font-size: 12px;
             line-height: 1.5;
         }

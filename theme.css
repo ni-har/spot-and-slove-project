@@ -1,0 +1,42 @@
+:root {
+    --navy: #172554;
+    --navy-text: #1E293B;
+    --blue: #2563EB;
+    --teal: #0F9D8A;
+    --amber: #F59E0B;
+    --soft-white: #F8FAFC;
+    --slate: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+
+    --page-glow: #EEF5FF;
+    --input-border: #CBD5E1;
+    --placeholder: #94A3B8;
+    --soft-blue: #EFF6FF;
+    --blue-hover: #1D4ED8;
+    --amber-hover: #EAA00A;
+    --hero-image-background: #DDE6EC;
+    --success-border: #A7F3D0;
+    --success-text: #065F46;
+    --success-background: #ECFDF5;
+
+    --shadow-soft: rgba(30, 41, 59, .09);
+    --shadow-card: rgba(30, 41, 59, .10);
+    --shadow-brand: rgba(37, 99, 235, .18);
+    --shadow-amber-soft: rgba(245, 158, 11, .2);
+    --shadow-amber-strong: rgba(245, 158, 11, .25);
+    --focus-ring: rgba(37, 99, 235, .12);
+    --focus-outline: rgba(37, 99, 235, .18);
+    --focus-outline-strong: rgba(37, 99, 235, .25);
+    --focus-outline-visible: rgba(37, 99, 235, .28);
+
+    --font-body: Inter, sans-serif;
+    --font-heading: Poppins, sans-serif;
+
+    font-family: var(--font-body);
+    color: var(--slate);
+    background: var(--soft-white);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
