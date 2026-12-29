@@ -290,17 +290,6 @@
             word-break: break-word;
         }
 
-        .demo-banner {
-            margin: 16px 0;
-            padding: 11px 12px;
-            border: 1px solid #FDE68A;
-            border-radius: 10px;
-            color: #713F12;
-            background: #FEF3C7;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
         .code-row {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -480,7 +469,7 @@
                     </label>
                     <p class="error" id="terms-error"></p>
 
-                    <button class="primary-button" type="submit">Create account</button>
+                    <button class="primary-button" id="create-account-button" type="submit">Create account</button>
                     <p class="signin-link">Already have an account? <a class="text-link" href="login.html">Sign in</a></p>
                 </form>
             </section>
@@ -489,7 +478,6 @@
                 <h2 id="verify-heading">Check your email</h2>
                 <p class="verify-email" id="verify-email"></p>
                 <p class="intro">Enter the six-digit code we sent to your email.</p>
-                <div class="demo-banner" id="demo-banner" hidden></div>
                 <div class="code-row" id="code-row" aria-label="Six-digit verification code">
                     <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
                     <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 2">
@@ -515,10 +503,8 @@
         </section>
     </main>
 
+    <script src="api.js"></script>
     <script>
-        // DEMO_MODE only simulates email delivery. Never use browser code comparison in production.
-        const DEMO_MODE = true;
-
         // SECURITY NOTE: The server must enforce roles. Civilian self-registration
         // is active only after verification; Officer and Admin registrations stay
         // pending. Invite codes must be checked on the server.
@@ -535,9 +521,8 @@
         const strengthLabel = document.querySelector("#strength-label");
         const codeInputs = [...document.querySelectorAll(".code-input")];
         const resendButton = document.querySelector("#resend-button");
-        const demoBanner = document.querySelector("#demo-banner");
+        const createAccountButton = document.querySelector("#create-account-button");
         let selectedRole = "civilian";
-        let generatedDemoCode = "";
         let resendTimer = null;
         let resendSeconds = 30;
 
@@ -554,9 +539,8 @@
             adminFields.classList.toggle("visible", selectedRole === "admin");
             roleNote.textContent = selectedRole === "civilian"
                 ? "Ready after email verification."
-                : selectedRole === "officer"
-                    ? "Reviewed by an admin before activation."
-                    : "Needs an invite code and is reviewed before activation.";
+                : "Not available yet";
+            createAccountButton.disabled = selectedRole !== "civilian";
         }
 
         roleSelect.addEventListener("change", updateRole);
@@ -601,27 +585,16 @@
             document.querySelector(id).classList.add("active");
         }
 
-        // Placeholder: real implementation creates the account/server session,
-        // stores only a hashed verification code with an expiry, and emails the code.
-        async function sendVerificationCode(email) {
-            if (!DEMO_MODE) {
-                throw new Error("Server verification endpoint is not configured.");
-            }
-            generatedDemoCode = String(Math.floor(100000 + Math.random() * 900000));
-            demoBanner.hidden = false;
-            demoBanner.textContent = `DEMO MODE: generated verification code is ${generatedDemoCode}`;
-            startResendCountdown();
-            return { success: true, email };
+        async function registerCivilian(details) {
+            return apiRequest("register", details);
         }
 
-        // Placeholder: real implementation sends the code to the server and verifies
-        // it there against a hashed, unexpired record; never compare it in browser.
-        async function checkVerificationCode(code) {
-            if (!DEMO_MODE) {
-                throw new Error("Server verification endpoint is not configured.");
-            }
-            await new Promise(resolve => setTimeout(resolve, 150));
-            return code === generatedDemoCode;
+        async function verifyEmail(email, code) {
+            return apiRequest("verifyEmail", { email, code });
+        }
+
+        async function resendCode(email) {
+            return apiRequest("resendCode", { email });
         }
 
         function startResendCountdown() {
@@ -641,6 +614,11 @@
 
         form.addEventListener("submit", async event => {
             event.preventDefault();
+            if (selectedRole !== "civilian") {
+                roleNote.textContent = "Not available yet";
+                roleSelect.focus();
+                return;
+            }
             const name = document.querySelector("#full-name");
             const email = document.querySelector("#email");
             const mobile = document.querySelector("#mobile");
@@ -694,13 +672,26 @@
             }
 
             try {
-                await sendVerificationCode(email.value.trim());
+                await registerCivilian({
+                    fullName: name.value.trim(),
+                    email: email.value.trim(),
+                    mobile: mobile.value,
+                    password: password.value,
+                    termsAccepted: terms.checked
+                });
+                startResendCountdown();
                 document.querySelector("#verify-email").textContent = email.value.trim();
                 codeInputs.forEach(input => { input.value = ""; input.setAttribute("aria-invalid", "false"); });
                 showStep("#verify-step");
                 codeInputs[0].focus();
             } catch (error) {
-                setError("email", error.message);
+                const messages = {
+                    EMAIL_ALREADY_EXISTS: "An account already exists with this email.",
+                    TERMS_REQUIRED: "Accept the terms and privacy policy.",
+                    INVALID_INPUT: "Check your details and try again.",
+                    RATE_LIMITED: "Too many attempts. Try again later."
+                };
+                setError("email", messages[error.message] || error.message);
             }
         });
 
@@ -733,27 +724,36 @@
                 return;
             }
 
-            const verified = await checkVerificationCode(code);
-            if (!verified) {
-                document.querySelector("#code-error").textContent = "That code is incorrect. Try again.";
+            try {
+                await verifyEmail(document.querySelector("#verify-email").textContent, code);
+            } catch (error) {
+                const messages = {
+                    INVALID_CODE: "That code is incorrect. Try again.",
+                    CODE_EXPIRED: "That code has expired. Request a new code.",
+                    TOO_MANY_ATTEMPTS: "Too many attempts. Request a new code.",
+                    USER_NOT_FOUND: "This email was not found."
+                };
+                document.querySelector("#code-error").textContent = messages[error.message] || error.message;
                 codeInputs.forEach(input => input.setAttribute("aria-invalid", "true"));
                 codeInputs[0].focus();
                 return;
             }
 
-            if (selectedRole === "civilian") {
-                document.querySelector("#success-heading").textContent = "Email verified";
-                document.querySelector("#success-note").textContent = "Email verified, sign in to report your first problem.";
-            } else {
-                document.querySelector("#success-heading").textContent = "Email verified, approval pending";
-                document.querySelector("#success-note").textContent = "Email verified, approval pending. An admin will review your account before activation.";
-            }
+            document.querySelector("#success-heading").textContent = "Email verified";
+            document.querySelector("#success-note").textContent = "Email verified, sign in to report your first problem.";
             showStep("#success-step");
             document.querySelector("#signin-button").focus();
         });
 
-        resendButton.addEventListener("click", () => {
-            sendVerificationCode(document.querySelector("#verify-email").textContent);
+        resendButton.addEventListener("click", async () => {
+            try {
+                await resendCode(document.querySelector("#verify-email").textContent);
+                startResendCountdown();
+                document.querySelector("#code-error").textContent = "";
+            } catch (error) {
+                document.querySelector("#code-error").textContent =
+                    error.message === "RATE_LIMITED" ? "Too many resend attempts. Try again later." : error.message;
+            }
         });
 
         document.querySelector("#change-email").addEventListener("click", event => {

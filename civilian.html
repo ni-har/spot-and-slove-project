@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<!-- TODO: Redirect to login.html if no valid civilian session. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8FAFC">
+    <title>My community | Spot &amp; Solve</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --page-width: 1180px;
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 20px;
+            --space-lg: 32px;
+            --danger: #B91C1C;
+            --danger-soft: #FEF2F2;
+            --danger-ring: rgba(185, 28, 28, .10);
+            --amber-soft: #FEF3C7;
+            --amber-border: #FDE68A;
+            --amber-text: #713F12;
+            --purple-soft: #F3E8FF;
+            --purple-text: #6B21A8;
+            --gray-soft: #F1F5F9;
+            --gray-text: #334155;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        html[lang="ta"] body {
+            font-family: "Noto Sans Tamil", sans-serif;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            background: radial-gradient(circle at top, var(--page-glow) 0, var(--soft-white) 54%);
+        }
+
+        button, input, select, textarea { font: inherit; }
+        button, select { cursor: pointer; }
+        [hidden] { display: none !important; }
+
+        .app-shell {
+            width: min(100%, var(--page-width));
+            margin: 0 auto;
+        }
+
+        .topbar,
+        .content-card {
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: var(--white);
+            box-shadow: 0 24px 70px var(--shadow-card);
+        }
+
+        .topbar {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+            padding: 14px 22px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 15px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: var(--white);
+            background: var(--blue);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .alerts-wrap,
+        .user-menu { position: relative; }
+
+        .alerts-toggle,
+        .user-menu summary {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 10px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: var(--slate);
+            background: transparent;
+            font-size: 13px;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .user-menu summary { cursor: pointer; }
+        .user-menu summary::-webkit-details-marker { display: none; }
+
+        .alerts-toggle:hover,
+        .user-menu summary:hover,
+        .user-menu[open] summary {
+            border-color: var(--border);
+            background: var(--soft-white);
+        }
+
+        .alerts-toggle svg {
+            width: 19px;
+            height: 19px;
+            color: var(--blue);
+        }
+
+        .unread-count {
+            min-width: 20px;
+            height: 20px;
+            display: inline-grid;
+            place-items: center;
+            padding: 0 5px;
+            border-radius: 999px;
+            color: var(--white);
+            background: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .unread-count:empty { display: none; }
+
+        .user-chevron {
+            width: 8px;
+            height: 8px;
+            transform: rotate(45deg);
+            border-right: 1.5px solid var(--muted);
+            border-bottom: 1.5px solid var(--muted);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            z-index: 8;
+            width: min(350px, calc(100vw - 32px));
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: 0 12px 34px var(--shadow-soft);
+        }
+
+        .dropdown-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .dropdown-heading button,
+        .dropdown-link {
+            border: 0;
+            color: var(--blue);
+            background: transparent;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .notification-list {
+            max-height: 310px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            display: block;
+            width: 100%;
+            padding: 13px 16px;
+            border: 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--slate);
+            background: var(--white);
+            text-align: left;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .notification-item:hover { background: var(--soft-white); }
+        .notification-item.unread { background: var(--soft-blue); }
+        .notification-item time {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .menu-links {
+            min-width: 170px;
+            padding: 6px;
+        }
+
+        .menu-links a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--slate);
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .menu-links a:hover { background: var(--soft-white); }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin: 22px 0 16px;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border);
+            scrollbar-width: thin;
+        }
+
+        .tab {
+            position: relative;
+            min-height: 48px;
+            flex: 0 0 auto;
+            padding: 0 18px;
+            border: 0;
+            border-radius: 10px 10px 0 0;
+            color: var(--muted);
+            background: transparent;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tab[aria-selected="true"] { color: var(--blue); }
+
+        .tab[aria-selected="true"]::after {
+            position: absolute;
+            right: 12px;
+            bottom: -1px;
+            left: 12px;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+            background: var(--blue);
+            content: "";
+        }
+
+        .content-card {
+            min-height: 420px;
+            padding: 30px;
+        }
+
+        .panel-title {
+            margin: 0;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 26px;
+            letter-spacing: -.5px;
+        }
+
+        .panel-intro {
+            margin: 8px 0 24px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .emergency-note,
+        .duplicate-note,
+        .locked-note,
+        .question-box,
+        .inline-confirm {
+            padding: 13px 15px;
+            border: 1px solid var(--amber-border);
+            border-radius: 10px;
+            color: var(--amber-text);
+            background: var(--amber-soft);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .emergency-note {
+            margin: 0 0 22px;
+            font-weight: 700;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 18px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .category-card {
+            position: relative;
+            display: block;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .category-card input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .category-card:has(input:checked) {
+            border-color: var(--blue);
+            background: var(--soft-blue);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .category-card:has(input:focus-visible) {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        .category-card.priority {
+            grid-column: 1 / -1;
+            border-color: var(--amber);
+            background: var(--amber-soft);
+        }
+
+        .category-card.priority:has(input:checked) {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 3px var(--shadow-amber-soft);
+        }
+
+        .priority-tag,
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: var(--soft-blue);
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .priority-tag {
+            margin-left: 8px;
+            color: var(--amber-text);
+            background: var(--amber-soft);
+        }
+
+        .identity-card,
+        .women-safety-panel,
+        .category-extra {
+            margin-bottom: 20px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--soft-white);
+        }
+
+        .identity-card h2,
+        .category-extra h2,
+        .women-safety-panel h2 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 18px;
+        }
+
+        .identity-summary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 16px;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+
+        .aadhaar-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .aadhaar-row .text-input { flex: 1; }
+
+        .women-safety-panel {
+            border-color: var(--amber);
+            background: var(--amber-soft);
+        }
+
+        .danger-note {
+            margin: 14px 0 0;
+            padding: 14px;
+            border: 1px solid var(--danger);
+            border-radius: 10px;
+            color: var(--danger);
+            background: var(--white);
+            font-weight: 700;
+        }
+
+        .field { min-width: 0; margin-bottom: 17px; }
+        fieldset.field {
+            min-width: 0;
+            margin: 0 0 17px;
+            padding: 0;
+            border: 0;
+        }
+
+        .unread-dot {
+            width: 7px;
+            height: 7px;
+            display: none;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+
+        .unread-dot.visible { display: inline-block; }
+        .field.full { grid-column: 1 / -1; }
+
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--slate);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .text-input,
+        .select-input,
+        .text-area {
+            width: 100%;
+            min-height: 48px;
+            padding: 0 13px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            outline: 0;
+            color: var(--slate);
+            background: var(--white);
+            font-size: 13px;
+        }
+
+        .select-input {
+            appearance: none;
+            padding-right: 38px;
+            background-image: linear-gradient(45deg, transparent 50%, var(--blue) 50%), linear-gradient(135deg, var(--blue) 50%, transparent 50%);
+            background-position: calc(100% - 17px) 20px, calc(100% - 12px) 20px;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+        }
+
+        .text-area {
+            min-height: 118px;
+            padding: 12px 13px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .text-input::placeholder,
+        .text-area::placeholder { color: var(--placeholder); }
+
+        .text-input:focus,
+        .select-input:focus,
+        .text-area:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        .text-input[aria-invalid="true"],
+        .select-input[aria-invalid="true"],
+        .text-area[aria-invalid="true"] {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px var(--danger-ring);
+        }
+
+        .error-message {
+            min-height: 15px;
+            margin: 5px 0 0;
+            color: var(--danger);
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .counter-line {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 16px;
+        }
+
+        .location-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .location-status {
+            min-height: 18px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .location-coordinates {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .map-placeholder {
+            min-height: 86px;
+            display: grid;
+            place-items: center;
+            margin-top: 13px;
+            padding: 14px;
+            border: 1px dashed var(--input-border);
+            border-radius: 10px;
+            color: var(--muted);
+            background: var(--soft-white);
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .file-input {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            color: var(--slate);
+            background: var(--white);
+            font-size: 12px;
+        }
+
+        .photo-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--soft-white);
+        }
+
+        .photo-preview img {
+            width: 60px;
+            height: 60px;
+            flex: 0 0 auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .photo-name {
+            min-width: 0;
+            flex: 1;
+            overflow-wrap: anywhere;
+            color: var(--slate);
+            font-size: 11px;
+        }
+
+        .inline-link {
+            padding: 0;
+            border: 0;
+            color: var(--blue);
+            background: transparent;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .radio-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 5px 0;
+        }
+
+        .radio-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--slate);
+            font-size: 13px;
+        }
+
+        .radio-option input,
+        .check-option input { accent-color: var(--blue); }
+
+        .button-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .button {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 10px;
+            color: var(--white);
+            background: var(--blue);
+            box-shadow: 0 8px 18px var(--shadow-brand);
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .button:hover { background: var(--blue-hover); }
+
+        .button.secondary {
+            border: 1px solid var(--border);
+            color: var(--blue);
+            background: var(--white);
+            box-shadow: none;
+        }
+
+        .button.secondary:hover { background: var(--soft-blue); }
+
+        .button.danger {
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            background: var(--white);
+            box-shadow: none;
+        }
+
+        .button.small {
+            min-height: 38px;
+            padding: 0 13px;
+            font-size: 11px;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        summary:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid var(--focus-outline-strong);
+            outline-offset: 3px;
+        }
+
+        .live-message {
+            min-height: 18px;
+            margin: 12px 0 0;
+            color: var(--teal);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .duplicate-note {
+            margin: 0 0 20px;
+        }
+
+        .duplicate-note a {
+            color: var(--amber-text);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .confirmation {
+            max-width: 700px;
+            margin: 12px auto;
+            padding: 28px;
+            border: 1px solid var(--success-border);
+            border-radius: 12px;
+            background: var(--success-background);
+        }
+
+        .confirmation h3 {
+            margin: 0 0 10px;
+            color: var(--success-text);
+            font-family: var(--font-heading);
+            font-size: 22px;
+        }
+
+        .confirmation-reference {
+            margin: 0 0 10px;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .confirmation p {
+            margin: 8px 0 16px;
+            color: var(--slate);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: 0 12px 34px var(--shadow-soft);
+        }
+
+        .summary-value {
+            display: block;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) 200px 220px;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .search-wrap { position: relative; }
+        .search-wrap .text-input { padding-right: 40px; }
+        .search-mark {
+            position: absolute;
+            top: 16px;
+            right: 14px;
+            width: 13px;
+            height: 13px;
+            border: 1.5px solid var(--muted);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .search-mark::after {
+            position: absolute;
+            right: -5px;
+            bottom: -3px;
+            width: 6px;
+            height: 1.5px;
+            transform: rotate(45deg);
+            background: var(--muted);
+            content: "";
+        }
+
+        .complaint-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .complaint-row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px 18px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--slate);
+            background: var(--white);
+            text-align: left;
+        }
+
+        .complaint-row:hover {
+            border-color: var(--blue);
+            background: var(--soft-white);
+        }
+
+        .row-main { min-width: 0; }
+        .row-title {
+            display: block;
+            overflow-wrap: anywhere;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .row-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .row-reference {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 26px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .status-submitted { color: var(--blue-hover); background: var(--soft-blue); }
+        .status-review { color: var(--purple-text); background: var(--purple-soft); }
+        .status-progress { color: var(--amber-text); background: var(--amber-soft); }
+        .status-resolved { color: var(--success-text); background: var(--success-background); }
+        .status-rejected { color: var(--danger); background: var(--danger-soft); }
+        .status-closed { color: var(--gray-text); background: var(--gray-soft); }
+        .status-info { color: var(--amber-text); background: var(--amber-soft); }
+
+        .empty-state {
+            padding: 40px 20px;
+            border: 1px dashed var(--input-border);
+            border-radius: 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 18px;
+        }
+
+        .empty-state p {
+            margin: 0 0 16px;
+            font-size: 13px;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .detail-title {
+            margin: 6px 0 0;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .progress-wrap {
+            margin: 22px 0 26px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--soft-white);
+        }
+
+        .progress-track {
+            height: 6px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: var(--border);
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--blue);
+            transition: width .2s ease;
+        }
+
+        .progress-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .progress-step {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .progress-step.done { color: var(--navy); font-weight: 700; }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+            gap: 24px;
+        }
+
+        .detail-section {
+            margin-bottom: 22px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+        }
+
+        .detail-section h3 {
+            margin: 0 0 13px;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-size: 16px;
+        }
+
+        .detail-pair { margin: 0 0 12px; }
+        .detail-pair:last-child { margin-bottom: 0; }
+        .detail-pair dt {
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+        .detail-pair dd {
+            margin: 0;
+            color: var(--slate);
+            font-size: 13px;
+            line-height: 1.55;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-photo {
+            width: min(100%, 340px);
+            max-height: 240px;
+            display: block;
+            margin-top: 8px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .assigned-note {
+            margin: 12px 0 0;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 0;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 18px 22px;
+            border-left: 1px solid var(--border);
+        }
+        .timeline-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+        .timeline-item::before {
+            position: absolute;
+            top: 2px;
+            left: -5px;
+            width: 9px;
+            height: 9px;
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 0 1px var(--blue);
+            content: "";
+        }
+
+        .timeline-status { color: var(--navy); font-size: 12px; font-weight: 700; }
+        .timeline-time { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+        .timeline-message { margin: 6px 0 0; color: var(--slate); font-size: 12px; line-height: 1.5; }
+
+        .question-box {
+            margin-bottom: 14px;
+            border-color: var(--border);
+            color: var(--slate);
+            background: var(--soft-blue);
+        }
+        .question-box strong { display: block; margin-bottom: 5px; color: var(--navy); }
+
+        .locked-note {
+            margin: 0 0 14px;
+            border-color: var(--border);
+            color: var(--slate);
+            background: var(--soft-blue);
+        }
+
+        .inline-confirm {
+            margin-top: 14px;
+            border-color: var(--border);
+            color: var(--slate);
+            background: var(--soft-white);
+        }
+        .inline-confirm p { margin: 0 0 10px; }
+
+        .rating-stars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 6px 0 14px;
+        }
+        .rating-stars label {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+            background: var(--white);
+            cursor: pointer;
+            font-size: 17px;
+        }
+        .rating-stars input { position: absolute; opacity: 0; }
+        .rating-stars input:checked + label {
+            border-color: var(--amber);
+            color: var(--amber-text);
+            background: var(--amber-soft);
+        }
+        .rating-stars input:focus-visible + label {
+            outline: 3px solid var(--focus-outline-strong);
+            outline-offset: 2px;
+        }
+
+        .profile-form { max-width: 760px; }
+        .readonly-input { background: var(--soft-white); color: var(--muted); }
+        .check-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 40px;
+            color: var(--slate);
+            font-size: 13px;
+        }
+        .privacy-note {
+            margin: 8px 0 20px;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--muted);
+            background: var(--soft-white);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 16px; }
+            .topbar { padding: 12px 14px; }
+            .topbar-actions { gap: 6px; }
+            .alerts-toggle { gap: 5px; padding: 0 7px; }
+            .content-card { padding: 22px; }
+            .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .filter-row { grid-template-columns: 1fr 1fr; }
+            .filter-row .search-wrap { grid-column: 1 / -1; }
+            .detail-grid { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .topbar { min-height: 66px; padding: 10px; }
+            .brand { gap: 8px; font-size: 12px; }
+            .brand-mark { width: 36px; height: 36px; }
+            .topbar-actions { gap: 1px; }
+            .alerts-toggle { min-height: 38px; font-size: 11px; }
+            .user-menu summary { min-height: 38px; gap: 5px; padding: 0 6px; font-size: 11px; }
+            .tabs { margin-top: 14px; }
+            .tab { min-height: 44px; padding: 0 14px; font-size: 12px; }
+            .content-card { min-height: 360px; padding: 18px 14px; border-radius: 18px; }
+            .panel-title { font-size: 22px; }
+            .field-grid,
+            .address-grid,
+            .category-grid,
+            .identity-summary { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .summary-grid { gap: 8px; }
+            .summary-card { padding: 12px; }
+            .summary-value { font-size: 22px; }
+            .filter-row { grid-template-columns: 1fr; }
+            .filter-row .search-wrap { grid-column: auto; }
+            .complaint-row { grid-template-columns: 1fr; }
+            .complaint-row > .status-badge { justify-self: start; }
+            .progress-wrap { padding: 13px 9px; }
+            .progress-step { font-size: 9px; }
+            .detail-header { flex-direction: column; }
+            .detail-header > .status-badge { align-self: flex-start; }
+            .button { width: 100%; }
+            .button.small { width: auto; }
+            .button-row { align-items: stretch; }
+            .verify-actions { flex-wrap: wrap; }
+            .category-card.priority { grid-column: auto; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell" id="app-shell" hidden>
+        <header class="topbar">
+            <a class="brand" href="civilian.html" aria-label="Spot and Solve home">
+                <span class="brand-mark" aria-hidden="true">S</span>
+                <span>SPOT &amp; SOLVE</span>
+            </a>
+
+            <div class="topbar-actions">
+                <a class="dropdown-link" href="dashboard.html">Dashboard</a>
+                <div class="alerts-wrap">
+                    <button class="alerts-toggle" id="alerts-toggle" type="button" aria-expanded="false" aria-controls="alerts-dropdown">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Alerts</span>
+                        <span class="unread-dot" id="unread-dot" aria-hidden="true"></span>
+                        <span class="unread-count" id="unread-count" aria-label="Unread alerts"></span>
+                    </button>
+                    <div class="dropdown" id="alerts-dropdown" hidden>
+                        <div class="dropdown-heading">
+                            <span>Latest alerts</span>
+                            <button id="mark-all-read" type="button">Mark all as read</button>
+                        </div>
+                        <div class="notification-list" id="notification-list" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <details class="user-menu" id="user-menu">
+                    <summary><span id="nav-first-name">Asha</span><span class="user-chevron" aria-hidden="true"></span></summary>
+                    <div class="dropdown menu-links">
+                        <a href="#profile" data-go-tab="profile">My profile</a>
+                        <a href="login.html" id="sign-out">Sign out</a>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Civilian dashboard" id="tab-list">
+            <button class="tab" id="tab-new" type="button" role="tab" aria-selected="true" aria-controls="panel-new" tabindex="0" data-tab="new">New complaint</button>
+            <button class="tab" id="tab-complaints" type="button" role="tab" aria-selected="false" aria-controls="panel-complaints" tabindex="-1" data-tab="complaints">My complaints</button>
+            <button class="tab" id="tab-profile" type="button" role="tab" aria-selected="false" aria-controls="panel-profile" tabindex="-1" data-tab="profile">Profile</button>
+        </div>
+
+        <main>
+            <section class="content-card" id="panel-new" role="tabpanel" aria-labelledby="tab-new">
+                <div id="complaint-entry-view">
+                    <h1 class="panel-title" id="new-heading" tabindex="-1" data-i18n="newTitle">Report a problem</h1>
+                    <p class="panel-intro">Tell us what needs attention in your community.</p>
+                    <p class="emergency-note" role="note">Emergency? Call 112. Do not use this form.</p>
+
+                    <form id="complaint-form" novalidate>
+                        <section class="identity-card" id="identity-section">
+                            <div class="button-row" style="justify-content:space-between;align-items:center;">
+                                <h2>Your details and identity</h2>
+                                <span class="status-chip" id="verification-status">Not verified</span>
+                            </div>
+                            <p class="panel-intro" style="font-size:12px;">Used only to verify your identity. Never shown to other citizens.</p>
+                            <div id="identity-form-fields">
+                                <div class="field-grid">
+                                    <div class="field">
+                                        <label class="field-label" for="identity-name">Full name <span aria-hidden="true">*</span></label>
+                                        <input class="text-input" id="identity-name" autocomplete="name" aria-describedby="identity-name-error">
+                                        <p class="error-message" id="identity-name-error" aria-live="polite"></p>
+                                    </div>
+                                    <div class="field">
+                                        <label class="field-label" for="profession">Profession <span aria-hidden="true">*</span></label>
+                                        <select class="select-input" id="profession" aria-describedby="profession-error">
+                                            <option value="">Select profession</option>
+                                            <option value="Student">Student</option>
+                                            <option value="Office employee">Office employee</option>
+                                            <option value="Government employee">Government employee</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                        <p class="error-message" id="profession-error" aria-live="polite"></p>
+                                    </div>
+                                </div>
+                                <div class="field" id="id-document-field" hidden>
+                                    <label class="field-label" id="id-document-label" for="id-document">ID document (PDF)</label>
+                                    <input class="file-input" id="id-document" type="file" accept=".pdf,application/pdf" aria-describedby="id-document-error">
+                                    <p class="error-message" id="id-document-error" aria-live="polite"></p>
+                                    <div class="photo-preview" id="id-document-preview" hidden>
+                                        <span class="photo-name" id="id-document-name"></span>
+                                        <button class="button secondary small" id="remove-id-document" type="button">Remove</button>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="aadhaar">Aadhaar number <span aria-hidden="true">*</span></label>
+                                    <div class="aadhaar-row">
+                                        <input class="text-input" id="aadhaar" name="aadhaar" type="password" inputmode="numeric" autocomplete="off" maxlength="14" aria-describedby="aadhaar-help aadhaar-error">
+                                        <button class="button secondary small" id="toggle-aadhaar" type="button" aria-pressed="false">Show</button>
+                                    </div>
+                                    <p class="panel-intro" id="aadhaar-help" style="font-size:12px;">Used only to verify your identity. Never shown to other citizens.</p>
+                                    <p class="error-message" id="aadhaar-error" aria-live="polite"></p>
+                                    <p class="panel-intro" id="demo-aadhaar-note" style="font-size:12px;">Demo mode: use a test number. Do not enter your real Aadhaar number.</p>
+                                </div>
+                                <label class="radio-option">
+                                    <input id="identity-declaration" type="checkbox">
+                                    I confirm these details are mine, that I live in India, and that they may be used only to verify my identity for this service.
+                                </label>
+                                <p class="error-message" id="identity-declaration-error" aria-live="polite"></p>
+                            </div>
+                            <div class="identity-summary" id="identity-summary" hidden></div>
+                            <a class="inline-link" id="edit-identity" href="#identity-form-fields" hidden>Edit details</a>
+                        </section>
+
+                        <div class="field-grid">
+                            <div class="field full">
+                                <fieldset>
+                                    <legend class="field-label">Category <span aria-hidden="true">*</span></legend>
+                                    <div class="category-grid" id="category-cards"></div>
+                                </fieldset>
+                                <select class="select-input" id="category" name="category" required hidden aria-hidden="true">
+                                    <option value="">Select a category</option>
+                                </select>
+                                <p class="error-message" id="category-error" aria-live="polite"></p>
+                            </div>
+                            <div class="women-safety-panel" id="women-safety-panel" hidden>
+                                <h2>Women safety</h2>
+                                <p>If you are in danger right now, call 112. Women helpline: <a href="tel:1091">1091</a> or <a href="tel:181">181</a>. This form is not monitored in real time.</p>
+                                <fieldset>
+                                    <legend>Is anyone in immediate danger right now?</legend>
+                                    <label class="radio-option"><input type="radio" name="danger-now" value="yes"> Yes</label>
+                                    <label class="radio-option"><input type="radio" name="danger-now" value="no"> No</label>
+                                </fieldset>
+                                <p class="error-message" id="danger-now-error" aria-live="polite"></p>
+                                <div class="danger-note" id="danger-now-note" hidden>Please call <a href="tel:112">112 now</a>. This form cannot provide real-time emergency help.</div>
+                                <span class="priority-tag">Priority: High (automatic)</span>
+                                <p>Only the officers assigned to your complaint can see the details.</p>
+                            </div>
+                            <div class="category-extra" id="category-extra-fields" hidden></div>
+                            <div class="field full">
+                                <label class="field-label" for="title">Title <span aria-hidden="true">*</span></label>
+                                <input class="text-input" id="title" name="title" maxlength="80" aria-describedby="title-count title-error">
+                                <div class="counter-line" id="title-count" aria-live="polite">0 / 80</div>
+                                <p class="error-message" id="title-error" aria-live="polite"></p>
+                            </div>
+                            <div class="field full">
+                                <label class="field-label" for="description">Description <span aria-hidden="true">*</span></label>
+                                <textarea class="text-area" id="description" name="description" minlength="20" maxlength="1000" aria-describedby="description-count description-error"></textarea>
+                                <div class="counter-line" id="description-count" aria-live="polite">0 / 1000</div>
+                                <p class="error-message" id="description-error" aria-live="polite"></p>
+                            </div>
+                        </div>
+
+                        <fieldset class="field full">
+                            <legend class="field-label">Address of the problem <span aria-hidden="true">*</span></legend>
+                            <p class="panel-intro" style="margin:0 0 12px;font-size:12px;">This is the problem location, not your home address.</p>
+                            <div class="address-grid">
+                                <div class="field">
+                                    <label class="field-label" for="street">Street</label>
+                                    <input class="text-input" id="street" name="street" autocomplete="off">
+                                    <p class="error-message" id="street-error" aria-live="polite"></p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="landmark">Landmark</label>
+                                    <input class="text-input" id="landmark" name="landmark" autocomplete="off">
+                                    <p class="error-message" id="landmark-error" aria-live="polite"></p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="area">Area</label>
+                                    <input class="text-input" id="area" name="area" autocomplete="off">
+                                    <p class="error-message" id="area-error" aria-live="polite"></p>
+                                </div>
+                                <div class="field">
+                                    <label class="field-label" for="pincode">Pincode</label>
+                                    <input class="text-input" id="pincode" name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code">
+                                    <p class="error-message" id="pincode-error" aria-live="polite"></p>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="field full">
+                            <span class="field-label">Location (optional)</span>
+                            <div class="location-row">
+                                <button class="button secondary small" id="get-location" type="button">Use my current location</button>
+                                <span class="location-status" id="location-status" aria-live="polite">You can also type the address above.</span>
+                            </div>
+                            <span class="location-coordinates" id="location-coordinates"></span>
+                            <button class="inline-link" id="clear-location" type="button" hidden>Clear</button>
+                            <div class="map-placeholder">Map pin picker placeholder. Your address works without a map.</div>
+                        </div>
+
+                        <div class="field full">
+                            <label class="field-label" for="photo">Photo (optional, JPG or PNG up to 5 MB)</label>
+                            <input class="file-input" id="photo" name="photo" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-describedby="photo-error">
+                            <p class="error-message" id="photo-error" aria-live="polite"></p>
+                            <div class="photo-preview" id="photo-preview" hidden>
+                                <img id="photo-thumbnail" alt="Selected complaint photo preview">
+                                <span class="photo-name" id="photo-name"></span>
+                                <button class="button secondary small" id="remove-photo" type="button">Remove</button>
+                            </div>
+                        </div>
+
+                        <fieldset class="field full">
+                            <legend class="field-label">Contact preference <span aria-hidden="true">*</span></legend>
+                            <div class="radio-row">
+                                <label class="radio-option"><input type="radio" name="contact-preference" value="email" checked> Email</label>
+                                <label class="radio-option"><input type="radio" name="contact-preference" value="phone"> Phone</label>
+                            </div>
+                            <p class="error-message" id="contact-preference-error" aria-live="polite"></p>
+                        </fieldset>
+
+                        <div class="field full" id="contact-phone-field" hidden>
+                            <label class="field-label" for="contact-phone">Phone number</label>
+                            <input class="text-input" id="contact-phone" name="contactPhone" inputmode="numeric" maxlength="10" autocomplete="tel">
+                            <p class="error-message" id="contact-phone-error" aria-live="polite"></p>
+                        </div>
+
+                        <div class="duplicate-note" id="duplicate-note" hidden aria-live="polite"></div>
+                        <p class="live-message" id="complaint-message" aria-live="polite"></p>
+                        <div class="button-row">
+                            <button class="button" id="submit-complaint" type="submit">Submit complaint</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="confirmation" id="confirmation-panel" hidden aria-live="polite">
+                    <h3 tabindex="-1" id="confirmation-heading">Complaint submitted</h3>
+                    <p class="confirmation-reference" id="confirmation-reference"></p>
+                    <p>What happens next: an officer reviews your complaint, you get updates here and by email.</p>
+                    <div class="button-row">
+                        <button class="button secondary" id="copy-reference" type="button">Copy reference</button>
+                        <button class="button" id="report-another" type="button">Report another problem</button>
+                        <button class="button secondary" id="view-complaints" type="button">View my complaints</button>
+                    </div>
+                    <p class="live-message" id="copy-message" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <section class="content-card" id="panel-complaints" role="tabpanel" aria-labelledby="tab-complaints" hidden>
+                <div id="complaint-list-view">
+                    <h1 class="panel-title" id="complaints-heading" tabindex="-1" data-i18n="complaintsTitle">My complaints</h1>
+                    <p class="panel-intro">Follow the progress of the issues you have reported.</p>
+
+                    <div class="summary-grid" id="summary-grid" aria-label="Complaint summary"></div>
+
+                    <div class="filter-row">
+                        <div class="search-wrap">
+                            <label class="field-label" for="complaint-search">Search complaints</label>
+                            <input class="text-input" id="complaint-search" type="search" placeholder="Reference or title">
+                            <span class="search-mark" aria-hidden="true"></span>
+                        </div>
+                        <div>
+                            <label class="field-label" for="status-filter">Filter by status</label>
+                            <select class="select-input" id="status-filter">
+                                <option value="">All statuses</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label" for="category-filter">Filter by category</label>
+                            <select class="select-input" id="category-filter">
+                                <option value="">All categories</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="complaint-list" id="complaint-list" aria-live="polite"></div>
+                </div>
+                <div id="complaint-detail-view" hidden>
+                    <div class="detail-header">
+                        <div>
+                            <button class="inline-link" id="back-to-list" type="button">← Back to list</button>
+                            <p class="row-reference" id="detail-reference"></p>
+                            <h2 class="detail-title" id="detail-title" tabindex="-1"></h2>
+                        </div>
+                        <span class="status-badge" id="detail-status"></span>
+                    </div>
+                    <div class="progress-wrap" id="progress-wrap"></div>
+                    <div id="locked-details-note" class="locked-note" hidden>Details are locked while your complaint is being handled. You can still add a clarification.</div>
+                    <div class="detail-grid">
+                        <div>
+                            <section class="detail-section" id="detail-information">
+                                <h3>Complaint details</h3>
+                                <div id="detail-pairs"></div>
+                                <p class="assigned-note" id="assigned-officer" hidden></p>
+                            </section>
+                            <section class="detail-section" id="action-area" hidden></section>
+                        </div>
+                        <section class="detail-section">
+                            <h3>Public status history</h3>
+                            <ol class="timeline" id="status-timeline"></ol>
+                        </section>
+                    </div>
+                    <div class="button-row" id="submitted-actions" hidden>
+                        <button class="button secondary" id="edit-complaint" type="button">Edit</button>
+                        <button class="button danger" id="start-withdraw" type="button">Withdraw</button>
+                    </div>
+                    <div class="inline-confirm" id="withdraw-confirm" hidden>
+                        <p>Withdraw this complaint? It will be marked as closed.</p>
+                        <div class="button-row">
+                            <button class="button danger small" id="confirm-withdraw" type="button">Yes, withdraw</button>
+                            <button class="button secondary small" id="cancel-withdraw" type="button">Keep complaint</button>
+                        </div>
+                    </div>
+                    <div class="live-message" id="detail-message" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <section class="content-card" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+                <h1 class="panel-title" id="profile-heading" tabindex="-1" data-i18n="profileTitle">My profile</h1>
+                <p class="panel-intro">Manage the contact details used for your account.</p>
+                <form class="profile-form" id="profile-form" novalidate>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label class="field-label" for="profile-name">Full name <span aria-hidden="true">*</span></label>
+                            <input class="text-input" id="profile-name" name="fullName" required>
+                            <p class="error-message" id="profile-name-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="profile-email">Email</label>
+                            <input class="text-input readonly-input" id="profile-email" name="email" type="email" readonly>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="profile-phone">Phone (optional)</label>
+                            <input class="text-input" id="profile-phone" name="phone" inputmode="numeric" maxlength="10">
+                            <p class="error-message" id="profile-phone-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="profile-age">Age (optional)</label>
+                            <input class="text-input" id="profile-age" name="age" type="number" min="10" max="100">
+                            <p class="error-message" id="profile-age-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="profile-profession">Profession (optional)</label>
+                            <input class="text-input" id="profile-profession" name="profession">
+                            <p class="error-message" id="profile-profession-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <span class="field-label">Notification preference</span>
+                            <label class="check-option"><input id="email-notifications" type="checkbox"> Email me complaint updates</label>
+                        </div>
+                    </div>
+                    <p class="privacy-note">We only share your name and complaint details with the officers who handle your report. Your phone number and email stay private.</p>
+                    <div class="button-row">
+                        <button class="button" type="submit">Save changes</button>
+                        <a class="inline-link" href="forgot-password.html">Change password</a>
+                    </div>
+                    <p class="live-message" id="profile-message" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="sample-data.js"></script>
+    <script src="api.js"></script>
+    <script>
+        // All visible demo data belongs here. The page never stores complaints in localStorage.
+        // SECURITY: UI visibility is not authorization. The server must verify complaint
+        // ownership on every request and enforce which fields can change for each status.
+        // Never send internal notes or other users' contact details to civilian clients.
+        // Changing a complaint ID in a URL/request must return 403 for another user's report.
+        // Validate uploaded file type, size and safe filename on the server; store files outside
+        // the public web folder. This demo keeps all data in memory and has no real backend.
+
+        // API placeholder: GET the authenticated civilian's complaints from the server.
+        async function getMyComplaints() {
+            return SAMPLE_DATA.complaints;
+        }
+
+        // API placeholder: POST a new complaint for the authenticated civilian.
+        async function createComplaint(input) {
+            const reference = `SS-${SAMPLE_DATA.nextReference++}`;
+            const complaint = {
+                id: `c-${reference.slice(3)}`,
+                reference,
+                ...input,
+                createdAt: new Date().toISOString(),
+                status: "Submitted",
+                progressStep: 0,
+                infoQuestion: "",
+                assignedOfficer: null,
+                statusHistory: [{ status: "Submitted", date: new Date().toISOString(), publicMessage: "Your complaint has been received." }],
+                resolutionSummary: "",
+                rating: null,
+                replies: []
+            };
+            SAMPLE_DATA.complaints.unshift(complaint);
+            return complaint;
+        }
+
+        // API placeholder: PATCH only title, description, address and photo for an owned
+        // complaint whose status is still Submitted; enforce this on the server.
+        async function updateComplaint(id, updates) {
+            const complaint = SAMPLE_DATA.complaints.find(item => item.id === id);
+            if (!complaint || complaint.status !== "Submitted") return false;
+            Object.assign(complaint, updates);
+            return true;
+        }
+
+        // API placeholder: POST a withdrawal request for an owned Submitted complaint.
+        async function withdrawComplaint(id) {
+            const complaint = SAMPLE_DATA.complaints.find(item => item.id === id);
+            if (!complaint || complaint.status !== "Submitted") return false;
+            complaint.status = "Closed";
+            complaint.statusHistory.push({ status: "Closed", date: new Date().toISOString(), publicMessage: "The complaint was withdrawn and closed." });
+            return true;
+        }
+
+        // API placeholder: POST the civilian's reply to a public information request.
+        async function replyToInfoRequest(id, reply) {
+            const complaint = SAMPLE_DATA.complaints.find(item => item.id === id);
+            if (!complaint || complaint.status !== "Needs information") return false;
+            complaint.replies.push({ date: new Date().toISOString(), message: reply });
+            complaint.status = "Under review";
+            complaint.progressStep = 1;
+            complaint.statusHistory.push({ status: "Under review", date: new Date().toISOString(), publicMessage: "Your clarification has been sent for review." });
+            return true;
+        }
+
+        // API placeholder: POST a rating and optional public comment for a resolved complaint.
+        async function submitRating(id, rating, comment) {
+            const complaint = SAMPLE_DATA.complaints.find(item => item.id === id);
+            if (!complaint || complaint.status !== "Resolved") return false;
+            complaint.rating = { rating, comment };
+            return true;
+        }
+
+        // API placeholder: POST a reopen request with a required reason.
+        async function requestReopen(id, reason) {
+            const complaint = SAMPLE_DATA.complaints.find(item => item.id === id);
+            if (!complaint || complaint.status !== "Resolved" || !reason.trim()) return false;
+            complaint.status = "Under review";
+            complaint.progressStep = 1;
+            complaint.statusHistory.push({ status: "Under review", date: new Date().toISOString(), publicMessage: "A request to reopen this complaint has been submitted." });
+            return true;
+        }
+
+        // API placeholder: PATCH the authenticated civilian's profile preferences.
+        async function saveProfile(profile) {
+            const session = getStoredSession();
+            if (!session) throw new Error("Session expired");
+            const updatedUser = await apiRequest("saveProfile", {
+                token: session.token,
+                ...profile
+            });
+            Object.assign(SAMPLE_DATA.user, updatedUser);
+            return updatedUser;
+        }
+
+        async function me(token) {
+            return apiRequest("me", { token });
+        }
+
+        async function logout(token) {
+            return apiRequest("logout", { token });
+        }
+
+        function getStoredSession() {
+            const stored = sessionStorage.getItem("ss_session") || localStorage.getItem("ss_session");
+            if (!stored) return null;
+            try {
+                const session = JSON.parse(stored);
+                if (!session.token || !session.expiresAt || new Date(session.expiresAt).getTime() <= Date.now()) {
+                    clearStoredSession();
+                    return null;
+                }
+                return session;
+            } catch {
+                clearStoredSession();
+                return null;
+            }
+        }
+
+        function clearStoredSession() {
+            sessionStorage.removeItem("ss_session");
+            localStorage.removeItem("ss_session");
+        }
+
+        function redirectToLogin() {
+            window.location.replace("login.html");
+        }
+
+        const tabs = [...document.querySelectorAll('[role="tab"]')];
+        const panels = {
+            new: document.querySelector("#panel-new"),
+            complaints: document.querySelector("#panel-complaints"),
+            profile: document.querySelector("#panel-profile")
+        };
+        const notificationList = document.querySelector("#notification-list");
+        const unreadCount = document.querySelector("#unread-count");
+        const unreadDot = document.querySelector("#unread-dot");
+        const complaintForm = document.querySelector("#complaint-form");
+        const photoInput = document.querySelector("#photo");
+        const photoPreview = document.querySelector("#photo-preview");
+        const duplicateNote = document.querySelector("#duplicate-note");
+        const complaintMessage = document.querySelector("#complaint-message");
+        const complaintList = document.querySelector("#complaint-list");
+        let currentComplaint = null;
+        let selectedPhotoUrl = "";
+        let categoryPhotoUrl = "";
+        let locationCoordinates = null;
+        let withdrawalCandidate = "";
+
+        const STATUS_ORDER = ["Submitted", "Under review", "Assigned", "In progress", "Resolved"];
+        const STATUS_VALUES = ["Submitted", "Under review", "Assigned", "In progress", "Needs information", "Resolved", "Rejected", "Closed"];
+        // A native Tamil speaker should review these translations before production.
+        const CIVILIAN_I18N = {
+            en: {
+                newTitle: "Report a problem",
+                complaintsTitle: "My complaints",
+                profileTitle: "My profile"
+            },
+            ta: {
+                newTitle: "சிக்கலைப் புகாரளிக்கவும்",
+                complaintsTitle: "என் புகார்கள்",
+                profileTitle: "என் சுயவிவரம்"
+            }
+        };
+        const DEMO_MODE = true;
+        let idDocumentFile = null;
+
+        function applyCivilianLanguage() {
+            const language = localStorage.getItem("ss_lang") === "ta" ? "ta" : "en";
+            document.documentElement.lang = language;
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                element.textContent = CIVILIAN_I18N[language][element.dataset.i18n] || element.textContent;
+            });
+        }
+
+        // DEMO_MODE test numbers (fake, checksum-valid): 234567891235 and 345678912347.
+        // Real Aadhaar verification must go through a UIDAI-authorised service or
+        // DigiLocker, which needs formal authorisation. Aadhaar alone is not proof of
+        // citizenship. Store only a salted hash or the last 4 digits. Keep ID PDFs outside
+        // the public web folder, visible only to the verifying admin, and delete them
+        // according to the retention policy.
+        async function verifyIdentityWithProvider() {
+            return { status: "Pending review" };
+        }
+
+        async function uploadIdDocument() {
+            return { fileName: idDocumentFile?.name || "" };
+        }
+
+        async function saveIdentityDetails(details) {
+            SAMPLE_DATA.user.identity = details;
+            return details;
+        }
+
+        async function getVerificationStatus() {
+            return SAMPLE_DATA.user.identity?.status || "Not verified";
+        }
+
+        function formatAadhaar(value) {
+            return value.replace(/\D/g, "").slice(0, 12).replace(/(\d{4})(?=\d)/g, "$1 ");
+        }
+
+        function verhoeffCheck(value) {
+            const multiplication = [
+                [0,1,2,3,4,5,6,7,8,9], [1,2,3,4,0,6,7,8,9,5],
+                [2,3,4,0,1,7,8,9,5,6], [3,4,0,1,2,8,9,5,6,7],
+                [4,0,1,2,3,9,5,6,7,8], [5,9,8,7,6,0,1,2,3,4],
+                [6,5,9,8,7,1,2,3,4,0], [7,6,5,9,8,2,3,4,0,1],
+                [8,7,6,5,9,3,4,0,1,2], [9,8,7,6,5,4,0,1,2,3]
+            ];
+            const permutation = [
+                [0,1,2,3,4,5,6,7,8,9], [1,5,7,6,2,8,3,0,9,4],
+                [5,8,0,3,7,9,6,1,4,2], [8,9,1,0,5,4,2,6,3,7],
+                [9,4,5,1,8,2,7,3,0,6], [4,2,8,5,9,7,3,0,6,1],
+                [2,7,9,8,4,3,0,6,1,5], [7,3,4,9,2,0,6,1,5,8],
+                [3,0,2,4,7,6,1,5,8,9], [0,6,1,2,3,5,8,9,7,4]
+            ];
+            const inverse = [0,4,3,2,1,5,6,7,8,9];
+            let check = 0;
+            [...value].reverse().forEach((digit, index) => {
+                check = multiplication[check][permutation[index % 8][Number(digit)]];
+            });
+            return inverse[check] === 0;
+        }
+
+        function validateAadhaar(value) {
+            const digits = value.replace(/\D/g, "");
+            return /^\d{12}$/.test(digits) && !/^0|^1/.test(digits) && verhoeffCheck(digits);
+        }
+
+        function readPdfHeader(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result).slice(0, 5));
+                reader.onerror = () => reject(reader.error);
+                reader.readAsText(file.slice(0, 5));
+            });
+        }
+
+        function updateProfessionFields() {
+            const profession = document.querySelector("#profession").value;
+            const field = document.querySelector("#id-document-field");
+            const label = document.querySelector("#id-document-label");
+            const requiresDocument = ["Student", "Office employee", "Government employee"].includes(profession);
+            field.hidden = !requiresDocument;
+            label.textContent = {
+                "Student": "College or school ID card (PDF)",
+                "Office employee": "Company ID card (PDF)",
+                "Government employee": "Government ID card (PDF)"
+            }[profession] || "ID document (PDF)";
+            if (!requiresDocument) clearIdDocument();
+        }
+
+        function clearIdDocument() {
+            idDocumentFile = null;
+            const input = document.querySelector("#id-document");
+            input.value = "";
+            document.querySelector("#id-document-preview").hidden = true;
+            document.querySelector("#id-document-name").textContent = "";
+            setError(input, "id-document-error", "");
+        }
+
+        function renderIdentitySummary() {
+            const identity = SAMPLE_DATA.user.identity;
+            if (!identity) return;
+            document.querySelector("#identity-form-fields").hidden = true;
+            document.querySelector("#identity-summary").hidden = false;
+            document.querySelector("#edit-identity").hidden = false;
+            document.querySelector("#verification-status").textContent = identity.status || "Pending review";
+            const summary = document.querySelector("#identity-summary");
+            summary.replaceChildren();
+            [
+                ["Name", identity.name],
+                ["Profession", identity.profession],
+                ["Aadhaar", `XXXX XXXX ${identity.aadhaarLast4}`],
+                ["ID file", identity.idFileName || "Not required"],
+                ["Status", identity.status || "Pending review"]
+            ].forEach(([label, value]) => {
+                const item = document.createElement("span");
+                item.textContent = `${label}: ${value}`;
+                summary.append(item);
+            });
+        }
+
+        function loadIdentity() {
+            const identity = SAMPLE_DATA.user.identity;
+            if (identity) {
+                renderIdentitySummary();
+                return;
+            }
+            document.querySelector("#identity-name").value = SAMPLE_DATA.user.fullName;
+            document.querySelector("#identity-form-fields").hidden = false;
+            document.querySelector("#identity-summary").hidden = true;
+            document.querySelector("#edit-identity").hidden = true;
+            document.querySelector("#verification-status").textContent = "Not verified";
+            document.querySelector("#demo-aadhaar-note").hidden = !DEMO_MODE;
+        }
+
+        function escapeText(value) {
+            return String(value ?? "");
+        }
+
+        function formatDate(value, includeTime = false) {
+            if (!value) return "Not available";
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return "Not available";
+            return new Intl.DateTimeFormat("en", includeTime
+                ? { dateStyle: "medium", timeStyle: "short" }
+                : { dateStyle: "medium" }).format(date);
+        }
+
+        function addressText(address) {
+            return [address.street, address.landmark, address.area, address.pincode]
+                .filter(Boolean)
+                .join(", ");
+        }
+
+        function statusClass(status) {
+            return ({
+                "Submitted": "status-submitted",
+                "Under review": "status-review",
+                "Assigned": "status-review",
+                "In progress": "status-progress",
+                "Needs information": "status-info",
+                "Resolved": "status-resolved",
+                "Rejected": "status-rejected",
+                "Closed": "status-closed"
+            })[status] || "status-submitted";
+        }
+
+        function makeStatusBadge(status) {
+            const badge = document.createElement("span");
+            badge.className = `status-badge ${statusClass(status)}`;
+            badge.textContent = status;
+            return badge;
+        }
+
+        function activateTab(name, shouldFocus = true) {
+            const tab = tabs.find(item => item.dataset.tab === name);
+            if (!tab) return;
+            tabs.forEach(item => {
+                const active = item === tab;
+                item.setAttribute("aria-selected", String(active));
+                item.tabIndex = active ? 0 : -1;
+            });
+            Object.entries(panels).forEach(([key, panel]) => { panel.hidden = key !== name; });
+            document.querySelector("#complaint-list-view").hidden = false;
+            document.querySelector("#complaint-detail-view").hidden = true;
+            if (name === "complaints") renderComplaints();
+            if (name === "profile") loadProfile();
+            document.querySelector("#alerts-dropdown").hidden = true;
+            document.querySelector("#alerts-toggle").setAttribute("aria-expanded", "false");
+            document.querySelector("#user-menu").open = false;
+            if (shouldFocus) {
+                const target = {
+                    new: document.querySelector("#new-heading"),
+                    complaints: document.querySelector("#complaints-heading"),
+                    profile: document.querySelector("#profile-heading")
+                }[name];
+                target?.focus();
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => activateTab(tab.dataset.tab));
+        });
+
+        document.querySelector("#tab-list").addEventListener("keydown", event => {
+            const currentIndex = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+            let nextIndex = currentIndex;
+            if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+            else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+            else if (event.key === "Home") nextIndex = 0;
+            else if (event.key === "End") nextIndex = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            activateTab(tabs[nextIndex].dataset.tab);
+        });
+
+        document.querySelectorAll("[data-go-tab]").forEach(link => {
+            link.addEventListener("click", event => {
+                event.preventDefault();
+                activateTab(link.dataset.goTab);
+            });
+        });
+
+        function clearCategoryExtraFields() {
+            const container = document.querySelector("#category-extra-fields");
+            if (categoryPhotoUrl) URL.revokeObjectURL(categoryPhotoUrl);
+            categoryPhotoUrl = "";
+            container.replaceChildren();
+            container.hidden = true;
+        }
+
+        function renderCategoryExtraFields(category) {
+            const container = document.querySelector("#category-extra-fields");
+            clearCategoryExtraFields();
+            if (!category?.extraFields?.length) return;
+            container.hidden = false;
+            const heading = document.createElement("h2");
+            heading.textContent = `${category.label || category.name} details`;
+            container.append(heading);
+            category.extraFields.forEach(field => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "field";
+                const label = document.createElement("label");
+                label.className = "field-label";
+                label.htmlFor = field.id;
+                label.textContent = field.label + (field.required ? " *" : "");
+                let input;
+                if (field.type === "select") {
+                    input = document.createElement("select");
+                    input.className = "select-input";
+                    if (field.required) {
+                        const placeholder = document.createElement("option");
+                        placeholder.value = "";
+                        placeholder.textContent = "Select";
+                        input.append(placeholder);
+                    }
+                    field.options.forEach(optionText => {
+                        const option = document.createElement("option");
+                        option.value = optionText;
+                        option.textContent = optionText;
+                        input.append(option);
+                    });
+                } else if (field.type === "textarea") {
+                    input = document.createElement("textarea");
+                    input.className = "text-area";
+                } else {
+                    input = document.createElement("input");
+                    input.className = field.type === "file" ? "file-input" : "text-input";
+                    input.type = field.type || "text";
+                }
+                input.id = field.id;
+                input.name = field.id;
+                input.dataset.extraField = "true";
+                input.dataset.extraType = field.type || "text";
+                input.required = Boolean(field.required);
+                input.setAttribute("aria-describedby", `${field.id}-error`);
+                if (field.type === "date") input.max = new Date().toISOString().slice(0, 10);
+                if (field.type === "file") {
+                    input.accept = ".jpg,.jpeg,.png,image/jpeg,image/png";
+                    input.setAttribute("aria-describedby", `${field.id}-error`);
+                }
+                const error = document.createElement("p");
+                error.className = "error-message";
+                error.id = `${field.id}-error`;
+                error.setAttribute("aria-live", "polite");
+                wrapper.append(label, input, error);
+                if (field.hint) {
+                    const hint = document.createElement("p");
+                    hint.className = "panel-intro";
+                    hint.style.fontSize = "12px";
+                    hint.textContent = field.hint;
+                    wrapper.append(hint);
+                }
+                if (field.conditionalNote) {
+                    const note = document.createElement("p");
+                    note.className = "danger-note";
+                    note.hidden = true;
+                    note.textContent = field.conditionalNote;
+                    wrapper.append(note);
+                    input.addEventListener("change", () => {
+                        note.hidden = input.value !== "Fallen pole or wire";
+                    });
+                }
+                container.append(wrapper);
+            });
+            if (category.slug === "food-adulteration") {
+                const note = document.createElement("p");
+                note.className = "panel-intro";
+                note.textContent = "Describe what you saw. Do not accuse anyone of a crime.";
+                container.append(note);
+            }
+            if (category.slug === "education") {
+                const note = document.createElement("p");
+                note.className = "panel-intro";
+                note.textContent = "Marks, admissions and fee disputes are not handled here.";
+                container.append(note);
+            }
+            if (category.slug === "others") {
+                const note = document.createElement("p");
+                note.className = "panel-intro";
+                note.textContent = "If this is not a civic issue, an officer may close it with a reason.";
+                container.append(note);
+            }
+        }
+
+        function selectComplaintCategory(category) {
+            const categorySelect = document.querySelector("#category");
+            categorySelect.value = category.name;
+            categorySelect.dispatchEvent(new Event("change", { bubbles: true }));
+            document.querySelector("#category-error").textContent = "";
+            document.querySelectorAll('input[name="complaint-category"]').forEach(input => input.setAttribute("aria-invalid", "false"));
+            clearCategoryExtraFields();
+            renderCategoryExtraFields(category);
+            const womenPanel = document.querySelector("#women-safety-panel");
+            womenPanel.hidden = category.slug !== "women-safety";
+            document.querySelectorAll('input[name="danger-now"]').forEach(input => { input.checked = false; });
+            document.querySelector("#danger-now-note").hidden = true;
+            document.querySelector("#danger-now-error").textContent = "";
+            document.querySelector("#submit-complaint").disabled = false;
+            showDuplicateWarning();
+        }
+
+        function renderCategories() {
+            const complaintCategory = document.querySelector("#category");
+            const filterCategory = document.querySelector("#category-filter");
+            const categoryCards = document.querySelector("#category-cards");
+            categoryCards.replaceChildren();
+            SAMPLE_DATA.categories.forEach(category => {
+                const option = document.createElement("option");
+                option.value = category.name;
+                option.textContent = category.label || category.name;
+                complaintCategory.append(option);
+
+                const filterOption = option.cloneNode(true);
+                filterCategory.append(filterOption);
+
+                const label = document.createElement("label");
+                label.className = `category-card${category.highPriority ? " priority" : ""}`;
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "complaint-category";
+                radio.value = category.slug || category.name.toLowerCase().replace(/\s+/g, "-");
+                radio.dataset.categoryName = category.name;
+                radio.setAttribute("aria-describedby", "category-error");
+                const title = document.createElement("strong");
+                title.textContent = category.label || category.name;
+                label.append(radio, title);
+                if (category.highPriority) {
+                    const tag = document.createElement("span");
+                    tag.className = "priority-tag";
+                    tag.textContent = "Priority";
+                    label.append(tag);
+                    const copy = document.createElement("span");
+                    copy.className = "panel-intro";
+                    copy.style.display = "block";
+                    copy.style.margin = "7px 0 0";
+                    copy.textContent = "Report safety concerns. These are marked high priority.";
+                    label.append(copy);
+                }
+                radio.addEventListener("change", () => selectComplaintCategory(category));
+                categoryCards.append(label);
+            });
+            categoryCards.addEventListener("keydown", event => {
+                if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key)) return;
+                const radios = [...categoryCards.querySelectorAll('input[name="complaint-category"]')];
+                const current = radios.indexOf(document.activeElement);
+                if (current < 0) return;
+                event.preventDefault();
+                const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1;
+                const next = radios[(current + direction + radios.length) % radios.length];
+                next.checked = true;
+                next.focus();
+                next.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+        }
+
+        function renderNotifications() {
+            notificationList.replaceChildren();
+            const unread = SAMPLE_DATA.notifications.filter(item => item.unread).length;
+            unreadCount.textContent = unread ? String(unread) : "";
+            unreadCount.setAttribute("aria-label", `${unread} unread alerts`);
+            unreadDot.classList.toggle("visible", unread > 0);
+            if (!SAMPLE_DATA.notifications.length) {
+                const empty = document.createElement("p");
+                empty.className = "panel-intro";
+                empty.textContent = "No alerts yet.";
+                notificationList.append(empty);
+                return;
+            }
+            SAMPLE_DATA.notifications.forEach(notification => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `notification-item${notification.unread ? " unread" : ""}`;
+                button.setAttribute("aria-label", `${notification.unread ? "Unread: " : ""}${notification.text}`);
+                button.append(document.createTextNode(notification.text));
+                const time = document.createElement("time");
+                time.dateTime = notification.date;
+                time.textContent = formatDate(notification.date, true);
+                button.append(time);
+                button.addEventListener("click", () => {
+                    notification.unread = false;
+                    renderNotifications();
+                    document.querySelector("#alerts-dropdown").hidden = true;
+                    document.querySelector("#alerts-toggle").setAttribute("aria-expanded", "false");
+                    activateTab("complaints");
+                    const found = SAMPLE_DATA.complaints.find(item => item.reference === notification.reference);
+                    if (found) openComplaintDetail(found.id);
+                });
+                notificationList.append(button);
+            });
+        }
+
+        document.querySelector("#alerts-toggle").addEventListener("click", event => {
+            const button = event.currentTarget;
+            const dropdown = document.querySelector("#alerts-dropdown");
+            dropdown.hidden = !dropdown.hidden;
+            button.setAttribute("aria-expanded", String(!dropdown.hidden));
+            document.querySelector("#user-menu").open = false;
+        });
+
+        document.querySelector("#mark-all-read").addEventListener("click", () => {
+            SAMPLE_DATA.notifications.forEach(notification => { notification.unread = false; });
+            renderNotifications();
+            document.querySelector("#mark-all-read").focus();
+        });
+
+        document.querySelector("#user-menu").addEventListener("toggle", event => {
+            if (event.currentTarget.open) {
+                document.querySelector("#alerts-dropdown").hidden = true;
+                document.querySelector("#alerts-toggle").setAttribute("aria-expanded", "false");
+            }
+        });
+
+        function setError(input, errorId, message) {
+            input.setAttribute("aria-invalid", message ? "true" : "false");
+            document.querySelector(`#${errorId}`).textContent = message;
+        }
+
+        function updateCounters() {
+            const complaints = SAMPLE_DATA.complaints;
+            const values = [
+                ["Total", complaints.length],
+                ["Open", complaints.filter(item => !["Resolved", "Rejected", "Closed"].includes(item.status)).length],
+                ["Resolved", complaints.filter(item => item.status === "Resolved").length],
+                ["Needs your reply", complaints.filter(item => item.status === "Needs information").length]
+            ];
+            const container = document.querySelector("#summary-grid");
+            container.replaceChildren();
+            values.forEach(([label, value]) => {
+                const card = document.createElement("div");
+                card.className = "summary-card";
+                const number = document.createElement("span");
+                number.className = "summary-value";
+                number.textContent = String(value);
+                const caption = document.createElement("span");
+                caption.className = "summary-label";
+                caption.textContent = label;
+                card.append(number, caption);
+                container.append(card);
+            });
+        }
+
+        function renderComplaints() {
+            updateCounters();
+            complaintList.replaceChildren();
+            const query = document.querySelector("#complaint-search").value.trim().toLowerCase();
+            const status = document.querySelector("#status-filter").value;
+            const category = document.querySelector("#category-filter").value;
+            const matches = SAMPLE_DATA.complaints.filter(item => {
+                const searchMatch = !query || item.reference.toLowerCase().includes(query) || item.title.toLowerCase().includes(query);
+                return searchMatch && (!status || item.status === status) && (!category || item.category === category);
+            });
+
+            if (!matches.length) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+                const heading = document.createElement("h3");
+                const copy = document.createElement("p");
+                const button = document.createElement("button");
+                heading.textContent = SAMPLE_DATA.complaints.length ? "No matching complaints" : "You have not reported anything yet.";
+                copy.textContent = SAMPLE_DATA.complaints.length ? "Try changing the search or filters." : "Report your first problem.";
+                button.className = "button";
+                button.type = "button";
+                button.textContent = "New complaint";
+                button.addEventListener("click", () => activateTab("new"));
+                empty.append(heading, copy, button);
+                complaintList.append(empty);
+                return;
+            }
+
+            matches.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            matches.forEach(complaint => {
+                const row = document.createElement("button");
+                row.type = "button";
+                row.className = "complaint-row";
+                row.setAttribute("aria-label", `${complaint.reference}, ${complaint.title}, ${complaint.status}`);
+                const main = document.createElement("span");
+                main.className = "row-main";
+                const ref = document.createElement("span");
+                ref.className = "row-reference";
+                ref.textContent = complaint.reference;
+                const title = document.createElement("span");
+                title.className = "row-title";
+                title.textContent = complaint.title;
+                const meta = document.createElement("span");
+                meta.className = "row-meta";
+                [complaint.category, formatDate(complaint.createdAt)].forEach(value => {
+                    const item = document.createElement("span");
+                    item.textContent = value;
+                    meta.append(item);
+                });
+                main.append(ref, title, meta);
+                row.append(main, makeStatusBadge(complaint.status));
+                row.addEventListener("click", () => openComplaintDetail(complaint.id));
+                complaintList.append(row);
+            });
+        }
+
+        function appendDetailPair(container, label, value) {
+            const wrapper = document.createElement("dl");
+            wrapper.className = "detail-pair";
+            const term = document.createElement("dt");
+            term.textContent = label;
+            const description = document.createElement("dd");
+            description.textContent = escapeText(value) || "Not provided";
+            wrapper.append(term, description);
+            container.append(wrapper);
+            return description;
+        }
+
+        function renderProgress(complaint) {
+            const index = Math.max(0, Math.min(4, complaint.progressStep ?? 0));
+            const wrap = document.querySelector("#progress-wrap");
+            wrap.replaceChildren();
+            wrap.setAttribute("role", "group");
+            wrap.setAttribute("aria-label", `Complaint progress: ${complaint.status}`);
+            const track = document.createElement("div");
+            track.className = "progress-track";
+            track.setAttribute("role", "progressbar");
+            track.setAttribute("aria-valuemin", "0");
+            track.setAttribute("aria-valuemax", "4");
+            track.setAttribute("aria-valuenow", String(index));
+            track.setAttribute("aria-label", "Complaint progress");
+            const fill = document.createElement("div");
+            fill.className = "progress-fill";
+            fill.style.width = `${index * 25}%`;
+            track.append(fill);
+            const labels = document.createElement("div");
+            labels.className = "progress-steps";
+            STATUS_ORDER.forEach((status, stepIndex) => {
+                const label = document.createElement("span");
+                label.className = `progress-step${stepIndex <= index ? " done" : ""}`;
+                label.textContent = status;
+                labels.append(label);
+            });
+            wrap.append(track, labels);
+        }
+
+        function renderTimeline(complaint) {
+            const timeline = document.querySelector("#status-timeline");
+            timeline.replaceChildren();
+            (complaint.statusHistory || []).forEach(update => {
+                const item = document.createElement("li");
+                item.className = "timeline-item";
+                const status = document.createElement("span");
+                status.className = "timeline-status";
+                status.textContent = update.status;
+                const time = document.createElement("time");
+                time.className = "timeline-time";
+                time.dateTime = update.date;
+                time.textContent = formatDate(update.date, true);
+                const message = document.createElement("p");
+                message.className = "timeline-message";
+                message.textContent = update.publicMessage;
+                item.append(status, time, message);
+                timeline.append(item);
+            });
+        }
+
+        function expectedResolution(createdAt, categoryName) {
+            const category = SAMPLE_DATA.categories.find(item => item.name === categoryName);
+            const date = new Date(createdAt);
+            date.setHours(date.getHours() + (category?.targetHours || 48));
+            return formatDate(date, true);
+        }
+
+        function openComplaintDetail(id) {
+            const complaint = SAMPLE_DATA.complaints.find(item => item.id === id);
+            if (!complaint) return;
+            currentComplaint = complaint;
+            document.querySelector("#detail-message").textContent = "";
+            document.querySelector("#complaint-list-view").hidden = true;
+            document.querySelector("#complaint-detail-view").hidden = false;
+            document.querySelector("#detail-reference").textContent = complaint.reference;
+            document.querySelector("#detail-title").textContent = complaint.title;
+            const statusBadge = document.querySelector("#detail-status");
+            statusBadge.className = `status-badge ${statusClass(complaint.status)}`;
+            statusBadge.textContent = complaint.status;
+            renderProgress(complaint);
+            renderTimeline(complaint);
+
+            const detailPairs = document.querySelector("#detail-pairs");
+            detailPairs.replaceChildren();
+            appendDetailPair(detailPairs, "Category", complaint.category);
+            appendDetailPair(detailPairs, "Title", complaint.title);
+            appendDetailPair(detailPairs, "Description", complaint.description);
+            appendDetailPair(detailPairs, "Address", addressText(complaint.address));
+            appendDetailPair(detailPairs, "Expected resolution", expectedResolution(complaint.createdAt, complaint.category));
+            if (complaint.coordinates) {
+                appendDetailPair(detailPairs, "Captured location", `${complaint.coordinates.latitude.toFixed(5)}, ${complaint.coordinates.longitude.toFixed(5)}`);
+            }
+            if (complaint.photoUrl) {
+                const photoTerm = document.createElement("dl");
+                photoTerm.className = "detail-pair";
+                const term = document.createElement("dt");
+                term.textContent = "Photo";
+                const description = document.createElement("dd");
+                const photo = document.createElement("img");
+                photo.className = "detail-photo";
+                photo.src = complaint.photoUrl;
+                photo.alt = `Photo attached to ${complaint.reference}`;
+                description.append(photo);
+                photoTerm.append(term, description);
+                detailPairs.append(photoTerm);
+            }
+
+            const assignedOfficer = document.querySelector("#assigned-officer");
+            if (complaint.assignedOfficer) {
+                assignedOfficer.hidden = false;
+                assignedOfficer.textContent = `Assigned officer: ${complaint.assignedOfficer.name} · ${complaint.assignedOfficer.department}`;
+            } else {
+                assignedOfficer.hidden = true;
+                assignedOfficer.textContent = "";
+            }
+
+            const submitted = complaint.status === "Submitted";
+            document.querySelector("#submitted-actions").hidden = !submitted;
+            document.querySelector("#withdraw-confirm").hidden = true;
+            document.querySelector("#locked-details-note").hidden = submitted;
+            renderActionArea(complaint);
+            document.querySelector("#complaint-list-view").hidden = true;
+            document.querySelector("#complaint-detail-view").hidden = false;
+            document.querySelector("#detail-title").focus();
+        }
+
+        function appendClarificationForm(area, complaint) {
+            const heading = document.createElement("h3");
+            heading.textContent = "Add a clarification";
+            const form = document.createElement("form");
+            form.id = "clarification-form";
+            const label = document.createElement("label");
+            label.className = "field-label";
+            label.htmlFor = "clarification";
+            label.textContent = "Clarification";
+            const textarea = document.createElement("textarea");
+            textarea.id = "clarification";
+            textarea.className = "text-area";
+            const message = document.createElement("p");
+            message.className = "live-message";
+            message.setAttribute("aria-live", "polite");
+            const button = document.createElement("button");
+            button.className = "button secondary";
+            button.type = "submit";
+            button.textContent = "Add clarification";
+            form.append(label, textarea, button, message);
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+                if (!textarea.value.trim()) {
+                    textarea.setAttribute("aria-invalid", "true");
+                    textarea.focus();
+                    message.textContent = "Enter a clarification first.";
+                    return;
+                }
+                textarea.setAttribute("aria-invalid", "false");
+                complaint.replies.push({ date: new Date().toISOString(), message: textarea.value.trim() });
+                message.textContent = "Your clarification has been added.";
+                textarea.value = "";
+            });
+            area.append(heading, form);
+        }
+
+        function renderActionArea(complaint) {
+            const area = document.querySelector("#action-area");
+            area.replaceChildren();
+            area.hidden = true;
+
+            if (complaint.status === "Needs information") {
+                area.hidden = false;
+                const heading = document.createElement("h3");
+                heading.textContent = "Information requested";
+                const box = document.createElement("div");
+                box.className = "question-box";
+                const strong = document.createElement("strong");
+                strong.textContent = "Officer's question";
+                const question = document.createElement("span");
+                question.textContent = complaint.infoQuestion || "Please provide more information about this report.";
+                box.append(strong, question);
+                const form = document.createElement("form");
+                form.id = "info-reply-form";
+                form.noValidate = true;
+                const label = document.createElement("label");
+                label.className = "field-label";
+                label.htmlFor = "info-reply";
+                label.textContent = "Your reply";
+                const textarea = document.createElement("textarea");
+                textarea.id = "info-reply";
+                textarea.className = "text-area";
+                textarea.required = true;
+                const error = document.createElement("p");
+                error.className = "error-message";
+                error.id = "info-reply-error";
+                error.setAttribute("aria-live", "polite");
+                const button = document.createElement("button");
+                button.className = "button";
+                button.type = "submit";
+                button.textContent = "Send reply";
+                form.append(label, textarea, error, button);
+                form.addEventListener("submit", async event => {
+                    event.preventDefault();
+                    if (!textarea.value.trim()) {
+                        textarea.setAttribute("aria-invalid", "true");
+                        error.textContent = "Enter a reply before sending.";
+                        textarea.focus();
+                        return;
+                    }
+                    await replyToInfoRequest(complaint.id, textarea.value.trim());
+                    openComplaintDetail(complaint.id);
+                    document.querySelector("#detail-message").textContent = "Your reply has been sent.";
+                });
+                area.append(heading, box, form);
+                return;
+            }
+
+            if (complaint.status === "Resolved") {
+                area.hidden = false;
+                const heading = document.createElement("h3");
+                heading.textContent = "Resolution and feedback";
+                const summary = document.createElement("p");
+                summary.className = "timeline-message";
+                summary.textContent = complaint.resolutionSummary || "This complaint has been resolved.";
+                const ratingForm = document.createElement("form");
+                ratingForm.id = "rating-form";
+                ratingForm.noValidate = true;
+                const ratingLabel = document.createElement("p");
+                ratingLabel.className = "field-label";
+                ratingLabel.textContent = "Rate the resolution (1 to 5)";
+                const stars = document.createElement("div");
+                stars.className = "rating-stars";
+                stars.setAttribute("role", "radiogroup");
+                stars.setAttribute("aria-label", "Rate the resolution from one to five stars");
+                for (let rating = 1; rating <= 5; rating++) {
+                    const input = document.createElement("input");
+                    input.type = "radio";
+                    input.name = "rating";
+                    input.id = `rating-${rating}`;
+                    input.value = String(rating);
+                    input.setAttribute("aria-label", `${rating} star${rating > 1 ? "s" : ""}`);
+                    const label = document.createElement("label");
+                    label.htmlFor = input.id;
+                    label.textContent = "★";
+                    stars.append(input, label);
+                }
+                const commentLabel = document.createElement("label");
+                commentLabel.className = "field-label";
+                commentLabel.htmlFor = "rating-comment";
+                commentLabel.textContent = "Comment (optional)";
+                const comment = document.createElement("textarea");
+                comment.className = "text-area";
+                comment.id = "rating-comment";
+                const feedback = document.createElement("p");
+                feedback.className = "live-message";
+                feedback.setAttribute("aria-live", "polite");
+                const submit = document.createElement("button");
+                submit.className = "button";
+                submit.type = "submit";
+                submit.textContent = "Submit rating";
+                ratingForm.append(ratingLabel, stars, commentLabel, comment, submit, feedback);
+                ratingForm.addEventListener("submit", async event => {
+                    event.preventDefault();
+                    const chosen = ratingForm.querySelector('input[name="rating"]:checked');
+                    if (!chosen) {
+                        feedback.textContent = "Choose a rating from 1 to 5.";
+                        stars.querySelector("input").focus();
+                        return;
+                    }
+                    await submitRating(complaint.id, Number(chosen.value), comment.value.trim());
+                    feedback.textContent = "Thank you for your feedback.";
+                });
+                const reopenForm = document.createElement("form");
+                reopenForm.id = "reopen-form";
+                reopenForm.noValidate = true;
+                reopenForm.style.marginTop = "18px";
+                const reasonLabel = document.createElement("label");
+                reasonLabel.className = "field-label";
+                reasonLabel.htmlFor = "reopen-reason";
+                reasonLabel.textContent = "Reason to request reopening";
+                const reason = document.createElement("textarea");
+                reason.className = "text-area";
+                reason.id = "reopen-reason";
+                const reasonError = document.createElement("p");
+                reasonError.className = "error-message";
+                reasonError.setAttribute("aria-live", "polite");
+                const reopenFeedback = document.createElement("p");
+                reopenFeedback.className = "live-message";
+                reopenFeedback.setAttribute("aria-live", "polite");
+                const reopen = document.createElement("button");
+                reopen.className = "button secondary";
+                reopen.type = "submit";
+                reopen.textContent = "Request reopen";
+                reopenForm.append(reasonLabel, reason, reasonError, reopen, reopenFeedback);
+                reopenForm.addEventListener("submit", async event => {
+                    event.preventDefault();
+                    if (!reason.value.trim()) {
+                        reason.setAttribute("aria-invalid", "true");
+                        reasonError.textContent = "Enter a reason for reopening.";
+                        reason.focus();
+                        return;
+                    }
+                    await requestReopen(complaint.id, reason.value.trim());
+                    openComplaintDetail(complaint.id);
+                    document.querySelector("#detail-message").textContent = "Your request to reopen has been submitted.";
+                });
+                area.append(heading, summary, ratingForm, reopenForm);
+                appendClarificationForm(area, complaint);
+                return;
+            }
+
+            if (!["Submitted", "Needs information"].includes(complaint.status)) {
+                area.hidden = false;
+                appendClarificationForm(area, complaint);
+            }
+
+            if (complaint.status === "Submitted") {
+                const edit = document.querySelector("#submitted-actions");
+                edit.hidden = false;
+            }
+        }
+
+        document.querySelector("#back-to-list").addEventListener("click", () => {
+            document.querySelector("#complaint-detail-view").hidden = true;
+            document.querySelector("#complaint-list-view").hidden = false;
+            renderComplaints();
+            document.querySelector("#complaints-heading").focus();
+        });
+
+        document.querySelector("#edit-complaint").addEventListener("click", () => {
+            if (!currentComplaint || currentComplaint.status !== "Submitted") return;
+            showEditForm(currentComplaint);
+        });
+
+        function showEditForm(complaint) {
+            const area = document.querySelector("#action-area");
+            area.hidden = false;
+            area.replaceChildren();
+            const heading = document.createElement("h3");
+            heading.textContent = "Edit complaint";
+            const form = document.createElement("form");
+            form.id = "edit-form";
+            form.noValidate = true;
+            const fields = [
+                ["title", "Title", "input", complaint.title],
+                ["description", "Description", "textarea", complaint.description],
+                ["street", "Street", "input", complaint.address.street],
+                ["landmark", "Landmark", "input", complaint.address.landmark],
+                ["area", "Area", "input", complaint.address.area],
+                ["pincode", "Pincode", "input", complaint.address.pincode]
+            ];
+            fields.forEach(([id, labelText, type, value]) => {
+                const field = document.createElement("div");
+                field.className = "field";
+                const label = document.createElement("label");
+                label.className = "field-label";
+                label.htmlFor = `edit-${id}`;
+                label.textContent = labelText;
+                const input = type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+                input.className = type === "textarea" ? "text-area" : "text-input";
+                input.id = `edit-${id}`;
+                input.value = value || "";
+                if (id === "title") input.maxLength = 80;
+                if (id === "description") input.maxLength = 1000;
+                if (id === "pincode") {
+                    input.inputMode = "numeric";
+                    input.maxLength = 6;
+                }
+                if (id === "pincode") input.addEventListener("input", () => { input.value = input.value.replace(/\D/g, "").slice(0, 6); });
+                const error = document.createElement("p");
+                error.className = "error-message";
+                error.id = `edit-${id}-error`;
+                error.setAttribute("aria-live", "polite");
+                field.append(label, input, error);
+                form.append(field);
+            });
+            const photoLabel = document.createElement("label");
+            photoLabel.className = "field-label";
+            photoLabel.htmlFor = "edit-photo";
+            photoLabel.textContent = "Replace photo (optional)";
+            const photoInputEdit = document.createElement("input");
+            photoInputEdit.className = "file-input";
+            photoInputEdit.id = "edit-photo";
+            photoInputEdit.type = "file";
+            photoInputEdit.accept = ".jpg,.jpeg,.png,image/jpeg,image/png";
+            const photoError = document.createElement("p");
+            photoError.className = "error-message";
+            photoError.setAttribute("aria-live", "polite");
+            const save = document.createElement("button");
+            save.className = "button";
+            save.type = "submit";
+            save.textContent = "Save edits";
+            const cancel = document.createElement("button");
+            cancel.className = "button secondary";
+            cancel.type = "button";
+            cancel.textContent = "Cancel";
+            cancel.addEventListener("click", () => openComplaintDetail(complaint.id));
+            form.append(photoLabel, photoInputEdit, photoError, save, cancel);
+            form.addEventListener("submit", async event => {
+                event.preventDefault();
+                let firstInvalid = null;
+                const get = id => form.querySelector(`#edit-${id}`);
+                const title = get("title");
+                const description = get("description");
+                const pin = get("pincode");
+                const street = get("street");
+                const landmark = get("landmark");
+                const areaInput = get("area");
+                const valid = [
+                    [title, "Title is required.", title.value.trim().length > 0 && title.value.trim().length <= 80],
+                    [description, "Description must contain 20 to 1000 characters.", description.value.trim().length >= 20 && description.value.trim().length <= 1000],
+                    [street, "Enter the street.", street.value.trim().length > 0],
+                    [landmark, "Enter a nearby landmark.", landmark.value.trim().length > 0],
+                    [areaInput, "Enter the area.", areaInput.value.trim().length > 0],
+                    [pin, "Pincode must contain 6 digits.", /^\d{6}$/.test(pin.value)]
+                ];
+                valid.forEach(([input, message, isValid]) => {
+                    const error = form.querySelector(`#edit-${input.id.replace("edit-", "")}-error`);
+                    input.setAttribute("aria-invalid", String(!isValid));
+                    error.textContent = isValid ? "" : message;
+                    if (!isValid && !firstInvalid) firstInvalid = input;
+                });
+                let newPhotoUrl = complaint.photoUrl;
+                const chosenFile = photoInputEdit.files[0];
+                if (chosenFile) {
+                    if (!["image/jpeg", "image/png"].includes(chosenFile.type) || chosenFile.size > 5 * 1024 * 1024) {
+                        photoInputEdit.setAttribute("aria-invalid", "true");
+                        photoError.textContent = "Choose a JPG or PNG image up to 5 MB.";
+                        if (!firstInvalid) firstInvalid = photoInputEdit;
+                    } else {
+                        photoError.textContent = "";
+                        newPhotoUrl = URL.createObjectURL(chosenFile);
+                    }
+                }
+                if (firstInvalid) { firstInvalid.focus(); return; }
+                const updates = {
+                    title: title.value.trim(),
+                    description: description.value.trim(),
+                    address: {
+                        street: get("street").value.trim(),
+                        landmark: get("landmark").value.trim(),
+                        area: get("area").value.trim(),
+                        pincode: pin.value
+                    },
+                    photoUrl: newPhotoUrl
+                };
+                const saved = await updateComplaint(complaint.id, updates);
+                if (saved) openComplaintDetail(complaint.id);
+            });
+            area.append(heading, form);
+            form.querySelector("#edit-title").focus();
+        }
+
+        document.querySelector("#start-withdraw").addEventListener("click", () => {
+            if (!currentComplaint || currentComplaint.status !== "Submitted") return;
+            withdrawalCandidate = currentComplaint.id;
+            document.querySelector("#withdraw-confirm").hidden = false;
+            document.querySelector("#confirm-withdraw").focus();
+        });
+
+        document.querySelector("#cancel-withdraw").addEventListener("click", () => {
+            withdrawalCandidate = "";
+            document.querySelector("#withdraw-confirm").hidden = true;
+            document.querySelector("#start-withdraw").focus();
+        });
+
+        document.querySelector("#confirm-withdraw").addEventListener("click", async () => {
+            if (!withdrawalCandidate) return;
+            const withdrawnId = withdrawalCandidate;
+            withdrawalCandidate = "";
+            await withdrawComplaint(withdrawnId);
+            document.querySelector("#withdraw-confirm").hidden = true;
+            openComplaintDetail(withdrawnId);
+            document.querySelector("#detail-message").textContent = "Your complaint has been withdrawn.";
+        });
+
+        function setCount(elementId, current, max) {
+            document.querySelector(`#${elementId}`).textContent = `${current} / ${max}`;
+        }
+
+        function showDuplicateWarning() {
+            const category = document.querySelector("#category").value;
+            const pincode = document.querySelector("#pincode").value;
+            const title = document.querySelector("#title").value.trim().toLowerCase();
+            if (!category || !/^\d{6}$/.test(pincode) || title.length < 4) {
+                duplicateNote.hidden = true;
+                duplicateNote.replaceChildren();
+                return;
+            }
+            const titleTokens = title.split(/\s+/).filter(token => token.length >= 4);
+            const duplicate = SAMPLE_DATA.complaints.find(item =>
+                item.category === category
+                && item.address.pincode === pincode
+                && (titleTokens.some(token => item.title.toLowerCase().includes(token))
+                    || item.title.toLowerCase().includes(title))
+            );
+            duplicateNote.replaceChildren();
+            if (!duplicate) {
+                duplicateNote.hidden = true;
+                return;
+            }
+            duplicateNote.hidden = false;
+            duplicateNote.append(document.createTextNode("A similar complaint may already exist: "));
+            const reference = document.createElement("strong");
+            reference.textContent = duplicate.reference;
+            duplicateNote.append(reference, document.createTextNode(`, ${duplicate.title}. `));
+            const link = document.createElement("a");
+            link.href = "#panel-complaints";
+            link.textContent = "View it before submitting.";
+            link.addEventListener("click", event => {
+                event.preventDefault();
+                activateTab("complaints");
+                openComplaintDetail(duplicate.id);
+            });
+            duplicateNote.append(link);
+        }
+
+        document.querySelector("#title").addEventListener("input", event => {
+            setCount("title-count", event.target.value.length, 80);
+            showDuplicateWarning();
+        });
+        document.querySelector("#description").addEventListener("input", event => {
+            setCount("description-count", event.target.value.length, 1000);
+        });
+        ["category", "pincode"].forEach(id => document.querySelector(`#${id}`).addEventListener("input", showDuplicateWarning));
+        document.querySelector("#category").addEventListener("change", showDuplicateWarning);
+        document.querySelector("#pincode").addEventListener("input", event => {
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 6);
+        });
+        document.querySelector("#contact-phone").addEventListener("input", event => {
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 10);
+        });
+        document.querySelectorAll('input[name="contact-preference"]').forEach(input => {
+            input.addEventListener("change", () => {
+                const isPhone = document.querySelector('input[name="contact-preference"]:checked').value === "phone";
+                document.querySelector("#contact-phone-field").hidden = !isPhone;
+                if (!isPhone) setError(document.querySelector("#contact-phone"), "contact-phone-error", "");
+            });
+        });
+
+        document.querySelectorAll('input[name="danger-now"]').forEach(input => {
+            input.addEventListener("change", () => {
+                const danger = document.querySelector('input[name="danger-now"]:checked')?.value;
+                document.querySelector("#danger-now-note").hidden = danger !== "yes";
+                document.querySelector("#danger-now-error").textContent = "";
+                document.querySelector("#submit-complaint").disabled = danger === "yes";
+            });
+        });
+
+        function clearPhoto() {
+            if (selectedPhotoUrl) URL.revokeObjectURL(selectedPhotoUrl);
+            selectedPhotoUrl = "";
+            photoInput.value = "";
+            photoPreview.hidden = true;
+            document.querySelector("#photo-name").textContent = "";
+            document.querySelector("#photo-thumbnail").removeAttribute("src");
+            setError(photoInput, "photo-error", "");
+        }
+
+        photoInput.addEventListener("change", () => {
+            const file = photoInput.files[0];
+            if (!file) return;
+            const extensionValid = /\.(jpe?g|png)$/i.test(file.name);
+            if (!["image/jpeg", "image/png"].includes(file.type) || !extensionValid) {
+                clearPhoto();
+                setError(photoInput, "photo-error", "Choose a JPG or PNG image.");
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                clearPhoto();
+                setError(photoInput, "photo-error", "The photo must be 5 MB or smaller.");
+                return;
+            }
+            setError(photoInput, "photo-error", "");
+            if (selectedPhotoUrl) URL.revokeObjectURL(selectedPhotoUrl);
+            selectedPhotoUrl = URL.createObjectURL(file);
+            document.querySelector("#photo-thumbnail").src = selectedPhotoUrl;
+            document.querySelector("#photo-name").textContent = file.name;
+            photoPreview.hidden = false;
+        });
+
+        document.querySelector("#remove-photo").addEventListener("click", clearPhoto);
+
+        document.querySelector("#profession").addEventListener("change", updateProfessionFields);
+        document.querySelector("#aadhaar").addEventListener("input", event => {
+            event.target.value = formatAadhaar(event.target.value);
+        });
+        document.querySelector("#toggle-aadhaar").addEventListener("click", event => {
+            const input = document.querySelector("#aadhaar");
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            event.currentTarget.textContent = show ? "Hide" : "Show";
+            event.currentTarget.setAttribute("aria-pressed", String(show));
+        });
+        document.querySelector("#remove-id-document").addEventListener("click", clearIdDocument);
+        document.querySelector("#id-document").addEventListener("change", async event => {
+            const file = event.target.files[0];
+            if (!file) return;
+            const extensionValid = /\.pdf$/i.test(file.name);
+            const mimeValid = file.type === "application/pdf";
+            if (!extensionValid || !mimeValid || file.size > 5 * 1024 * 1024) {
+                clearIdDocument();
+                setError(event.target, "id-document-error", "Choose a PDF up to 5 MB.");
+                return;
+            }
+            const header = await readPdfHeader(file);
+            if (!header.startsWith("%PDF")) {
+                clearIdDocument();
+                setError(event.target, "id-document-error", "This file does not have a valid PDF header.");
+                return;
+            }
+            idDocumentFile = file;
+            setError(event.target, "id-document-error", "");
+            document.querySelector("#id-document-name").textContent = `${file.name} · ${Math.ceil(file.size / 1024)} KB`;
+            document.querySelector("#id-document-preview").hidden = false;
+        });
+        document.querySelector("#edit-identity").addEventListener("click", event => {
+            event.preventDefault();
+            document.querySelector("#identity-form-fields").hidden = false;
+            document.querySelector("#identity-summary").hidden = true;
+            event.currentTarget.hidden = true;
+            document.querySelector("#identity-name").focus();
+        });
+
+        document.querySelector("#get-location").addEventListener("click", () => {
+            const status = document.querySelector("#location-status");
+            const coords = document.querySelector("#location-coordinates");
+            const clear = document.querySelector("#clear-location");
+            if (!navigator.geolocation) {
+                status.textContent = "Location is unavailable. Please type the address instead.";
+                return;
+            }
+            status.textContent = "Requesting your location…";
+            navigator.geolocation.getCurrentPosition(position => {
+                locationCoordinates = {
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude
+                };
+                status.textContent = "Location captured";
+                coords.textContent = `${locationCoordinates.latitude.toFixed(5)}, ${locationCoordinates.longitude.toFixed(5)}`;
+                clear.hidden = false;
+            }, () => {
+                locationCoordinates = null;
+                status.textContent = "We could not access your location. Please type the address instead.";
+                coords.textContent = "";
+                clear.hidden = true;
+            }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+        });
+
+        document.querySelector("#clear-location").addEventListener("click", () => {
+            locationCoordinates = null;
+            document.querySelector("#location-status").textContent = "Location cleared. Please type the address instead.";
+            document.querySelector("#location-coordinates").textContent = "";
+            document.querySelector("#clear-location").hidden = true;
+        });
+
+        function clearComplaintErrors() {
+            [
+                ["category", "category-error"], ["title", "title-error"], ["description", "description-error"],
+                ["street", "street-error"], ["landmark", "landmark-error"], ["area", "area-error"],
+                ["pincode", "pincode-error"], ["photo", "photo-error"], ["contact-phone", "contact-phone-error"],
+                ["identity-name", "identity-name-error"], ["profession", "profession-error"],
+                ["id-document", "id-document-error"], ["aadhaar", "aadhaar-error"],
+                ["identity-declaration", "identity-declaration-error"]
+            ].forEach(([inputId, errorId]) => {
+                const input = document.querySelector(`#${inputId}`);
+                input.setAttribute("aria-invalid", "false");
+                document.querySelector(`#${errorId}`).textContent = "";
+            });
+            document.querySelector("#contact-preference-error").textContent = "";
+            document.querySelector("#danger-now-error").textContent = "";
+            document.querySelectorAll("#category-extra-fields [aria-describedby]").forEach(input => {
+                input.setAttribute("aria-invalid", "false");
+                const errorId = input.getAttribute("aria-describedby");
+                const error = document.querySelector(`#${errorId}`);
+                if (error) error.textContent = "";
+            });
+        }
+
+        complaintForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            clearComplaintErrors();
+            complaintMessage.textContent = "";
+            let firstInvalid = null;
+            const validate = (inputId, errorId, message, isValid) => {
+                const input = document.querySelector(`#${inputId}`);
+                setError(input, errorId, isValid ? "" : message);
+                if (!isValid && !firstInvalid) firstInvalid = input;
+            };
+            const category = document.querySelector("#category");
+            const title = document.querySelector("#title");
+            const description = document.querySelector("#description");
+            const street = document.querySelector("#street");
+            const landmark = document.querySelector("#landmark");
+            const area = document.querySelector("#area");
+            const pincode = document.querySelector("#pincode");
+            const preference = document.querySelector('input[name="contact-preference"]:checked');
+
+            validate("category", "category-error", "Choose a category.", Boolean(category.value));
+            validate("title", "title-error", "Enter a title of 1 to 80 characters.", title.value.trim().length > 0 && title.value.trim().length <= 80);
+            validate("description", "description-error", "Description must contain 20 to 1000 characters.", description.value.trim().length >= 20 && description.value.trim().length <= 1000);
+            validate("street", "street-error", "Enter the street.", Boolean(street.value.trim()));
+            validate("landmark", "landmark-error", "Enter a nearby landmark.", Boolean(landmark.value.trim()));
+            validate("area", "area-error", "Enter the area.", Boolean(area.value.trim()));
+            validate("pincode", "pincode-error", "Pincode must contain 6 digits.", /^\d{6}$/.test(pincode.value));
+
+            const categoryObject = SAMPLE_DATA.categories.find(item => item.name === category.value);
+            const dangerChoice = document.querySelector('input[name="danger-now"]:checked');
+            if (categoryObject?.slug === "women-safety" && !dangerChoice) {
+                setError(document.querySelector('input[name="danger-now"]'), "danger-now-error", "Choose Yes or No.", false);
+                if (!firstInvalid) firstInvalid = document.querySelector('input[name="danger-now"]');
+            }
+            if (dangerChoice?.value === "yes") {
+                document.querySelector("#submit-complaint").disabled = true;
+                if (!firstInvalid) firstInvalid = document.querySelector('input[name="danger-now"]');
+            }
+
+            const categoryDetails = {};
+            document.querySelectorAll("#category-extra-fields [data-extra-field]").forEach(input => {
+                const errorId = input.getAttribute("aria-describedby");
+                let valid = true;
+                let message = "Complete this field.";
+                if (input.dataset.extraType === "file") {
+                    const file = input.files[0];
+                    if (file) {
+                        valid = /\.(jpe?g|png)$/i.test(file.name)
+                            && ["image/jpeg", "image/png"].includes(file.type)
+                            && file.size <= 5 * 1024 * 1024;
+                        message = "Choose a JPG or PNG image up to 5 MB.";
+                        if (valid) {
+                            if (categoryPhotoUrl) URL.revokeObjectURL(categoryPhotoUrl);
+                            categoryPhotoUrl = URL.createObjectURL(file);
+                            categoryDetails[input.id] = file.name;
+                        }
+                    } else if (input.required) valid = false;
+                } else {
+                    valid = !input.required || Boolean(input.value.trim());
+                    if (input.type === "date" && input.value) valid = input.value <= new Date().toISOString().slice(0, 10);
+                    categoryDetails[input.id] = input.value;
+                }
+                setError(input, errorId, valid ? "" : message);
+                if (!valid && !firstInvalid) firstInvalid = input;
+            });
+
+            const identity = SAMPLE_DATA.user.identity;
+            let identityDetails = identity;
+            if (!identity) {
+                const name = document.querySelector("#identity-name");
+                const profession = document.querySelector("#profession");
+                const aadhaar = document.querySelector("#aadhaar");
+                const declaration = document.querySelector("#identity-declaration");
+                const requiresDocument = ["Student", "Office employee", "Government employee"].includes(profession.value);
+                validate("identity-name", "identity-name-error", "Enter your full name.", Boolean(name.value.trim()));
+                validate("profession", "profession-error", "Choose your profession.", Boolean(profession.value));
+                validate("aadhaar", "aadhaar-error", "Enter a valid 12-digit Aadhaar test number.", validateAadhaar(aadhaar.value));
+                validate("identity-declaration", "identity-declaration-error", "Confirm the declaration.", declaration.checked);
+                if (requiresDocument) {
+                    const idFile = document.querySelector("#id-document");
+                    validate("id-document", "id-document-error", "Choose a valid PDF ID document.", Boolean(idDocumentFile));
+                }
+                if (!firstInvalid) {
+                    identityDetails = {
+                        name: name.value.trim(),
+                        profession: profession.value,
+                        aadhaarLast4: aadhaar.value.replace(/\D/g, "").slice(-4),
+                        idFileName: requiresDocument ? idDocumentFile?.name || "" : "",
+                        status: "Pending review"
+                    };
+                }
+            }
+
+            let photoFile = photoInput.files[0] || null;
+            if (photoFile && (!["image/jpeg", "image/png"].includes(photoFile.type) || !/\.(jpe?g|png)$/i.test(photoFile.name) || photoFile.size > 5 * 1024 * 1024)) {
+                validate("photo", "photo-error", photoFile.size > 5 * 1024 * 1024 ? "The photo must be 5 MB or smaller." : "Choose a JPG or PNG image.", false);
+            }
+
+            if (preference?.value === "phone") {
+                validate("contact-phone", "contact-phone-error", "Enter a 10-digit phone number.", /^\d{10}$/.test(document.querySelector("#contact-phone").value));
+            }
+            if (!preference && !firstInvalid) firstInvalid = document.querySelector('input[name="contact-preference"]');
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return;
+            }
+
+            const input = {
+                category: category.value,
+                title: title.value.trim(),
+                description: description.value.trim(),
+                address: {
+                    street: street.value.trim(),
+                    landmark: landmark.value.trim(),
+                    area: area.value.trim(),
+                    pincode: pincode.value
+                },
+                contactPreference: preference.value,
+                contactPhone: preference.value === "phone" ? document.querySelector("#contact-phone").value : "",
+                coordinates: locationCoordinates,
+                photoUrl: selectedPhotoUrl,
+                categoryDetails,
+                priority: categoryObject?.highPriority ? "High" : "Normal"
+            };
+            if (!identity) {
+                await verifyIdentityWithProvider();
+                await uploadIdDocument();
+                await saveIdentityDetails(identityDetails);
+                SAMPLE_DATA.user.fullName = identityDetails.name;
+                SAMPLE_DATA.user.profession = identityDetails.profession;
+                document.querySelector("#aadhaar").value = "";
+                clearIdDocument();
+                renderIdentitySummary();
+            }
+            const complaint = await createComplaint(input);
+            document.querySelector("#confirmation-reference").textContent = complaint.reference;
+            document.querySelector("#complaint-entry-view").hidden = true;
+            document.querySelector("#confirmation-panel").hidden = false;
+            document.querySelector("#confirmation-heading").focus();
+        });
+
+        document.querySelector("#copy-reference").addEventListener("click", async () => {
+            const reference = document.querySelector("#confirmation-reference").textContent;
+            try {
+                await navigator.clipboard.writeText(reference);
+                document.querySelector("#copy-message").textContent = "Reference copied.";
+            } catch {
+                const selection = document.createElement("textarea");
+                selection.value = reference;
+                selection.setAttribute("readonly", "");
+                selection.style.position = "fixed";
+                selection.style.opacity = "0";
+                document.body.append(selection);
+                selection.select();
+                const copied = document.execCommand("copy");
+                selection.remove();
+                document.querySelector("#copy-message").textContent = copied ? "Reference copied." : "Copy failed. You can select the reference above.";
+            }
+        });
+
+        document.querySelector("#report-another").addEventListener("click", () => {
+            complaintForm.reset();
+            clearPhoto();
+            clearCategoryExtraFields();
+            clearComplaintErrors();
+            locationCoordinates = null;
+            duplicateNote.hidden = true;
+            document.querySelector("#contact-phone-field").hidden = true;
+            document.querySelector("#women-safety-panel").hidden = true;
+            document.querySelectorAll('input[name="complaint-category"]').forEach(input => { input.checked = false; });
+            document.querySelector("#submit-complaint").disabled = false;
+            document.querySelector("#location-status").textContent = "You can also type the address above.";
+            document.querySelector("#location-coordinates").textContent = "";
+            document.querySelector("#clear-location").hidden = true;
+            document.querySelector("#title-count").textContent = "0 / 80";
+            document.querySelector("#description-count").textContent = "0 / 1000";
+            document.querySelector("#confirmation-panel").hidden = true;
+            document.querySelector("#complaint-entry-view").hidden = false;
+            activateTab("new");
+            document.querySelector("#category").focus();
+        });
+
+        document.querySelector("#view-complaints").addEventListener("click", () => {
+            activateTab("complaints");
+            renderComplaints();
+        });
+
+        function loadProfile() {
+            const user = SAMPLE_DATA.user;
+            document.querySelector("#profile-name").value = user.fullName;
+            document.querySelector("#profile-email").value = user.email;
+            document.querySelector("#profile-phone").value = user.phone;
+            document.querySelector("#profile-age").value = user.age;
+            document.querySelector("#profile-profession").value = user.profession;
+            document.querySelector("#email-notifications").checked = user.emailNotifications;
+            document.querySelector("#nav-first-name").textContent = user.fullName.split(/\s+/)[0] || "Resident";
+        }
+
+        document.querySelector("#profile-phone").addEventListener("input", event => {
+            event.target.value = event.target.value.replace(/\D/g, "").slice(0, 10);
+        });
+
+        document.querySelector("#profile-form").addEventListener("submit", async event => {
+            event.preventDefault();
+            const name = document.querySelector("#profile-name");
+            const phone = document.querySelector("#profile-phone");
+            const age = document.querySelector("#profile-age");
+            const nameError = name.value.trim() ? "" : "Enter your full name.";
+            const phoneError = phone.value && !/^\d{10}$/.test(phone.value) ? "Phone number must contain 10 digits." : "";
+            const ageValue = age.value === "" ? "" : Number(age.value);
+            const ageError = ageValue !== "" && (!Number.isInteger(ageValue) || ageValue < 10 || ageValue > 100)
+                ? "Age must be a whole number from 10 to 100."
+                : "";
+            setError(name, "profile-name-error", nameError);
+            setError(phone, "profile-phone-error", phoneError);
+            setError(age, "profile-age-error", ageError);
+            const firstInvalid = nameError ? name : phoneError ? phone : ageError ? age : null;
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return;
+            }
+            try {
+                await saveProfile({
+                    fullName: name.value.trim(),
+                    phone: phone.value,
+                    age: age.value,
+                    profession: document.querySelector("#profile-profession").value.trim(),
+                    emailNotifications: document.querySelector("#email-notifications").checked
+                });
+                loadProfile();
+                document.querySelector("#profile-message").textContent = "Profile changes saved.";
+            } catch (error) {
+                document.querySelector("#profile-message").textContent = error.message;
+            }
+        });
+
+        document.querySelector("#sign-out").addEventListener("click", async event => {
+            event.preventDefault();
+            const session = getStoredSession();
+            try {
+                if (session) await logout(session.token);
+            } catch {
+                // The browser session is cleared even if the server cannot be reached.
+            } finally {
+                clearStoredSession();
+                redirectToLogin();
+            }
+        });
+
+        function applyUrlState() {
+            const params = new URLSearchParams(window.location.search);
+            const tab = params.get("tab");
+            const categorySlug = params.get("category");
+            const query = params.get("q");
+            const complaintReference = params.get("id");
+            if (tab === "new") activateTab("new");
+            if (tab === "my") activateTab("complaints");
+            if (tab === "profile") activateTab("profile");
+            if (categorySlug) {
+                if (!tab) activateTab("new");
+                const category = SAMPLE_DATA.categories.find(item => item.slug === categorySlug);
+                const radio = category ? [...document.querySelectorAll('input[name="complaint-category"]')]
+                    .find(input => input.value === category.slug) : null;
+                if (radio) {
+                    radio.checked = true;
+                    radio.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+            }
+            if (query) {
+                document.querySelector("#complaint-search").value = query;
+                renderComplaints();
+            }
+            if (complaintReference) {
+                const complaint = SAMPLE_DATA.complaints.find(item => item.reference === complaintReference);
+                if (complaint) {
+                    activateTab("complaints");
+                    openComplaintDetail(complaint.id);
+                }
+            }
+        }
+
+        function initializeFilters() {
+            const statusFilter = document.querySelector("#status-filter");
+            STATUS_VALUES.forEach(status => {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+                statusFilter.append(option);
+            });
+        }
+
+        document.querySelector("#status-filter").addEventListener("change", renderComplaints);
+        document.querySelector("#category-filter").addEventListener("change", renderComplaints);
+        document.querySelector("#complaint-search").addEventListener("input", renderComplaints);
+
+        async function initializeCivilianAuth() {
+            const session = getStoredSession();
+            if (!session) {
+                redirectToLogin();
+                return;
+            }
+            try {
+                const user = await me(session.token);
+                Object.assign(SAMPLE_DATA.user, user);
+                document.querySelector("#app-shell").hidden = false;
+                renderCategories();
+                initializeFilters();
+                renderNotifications();
+                loadProfile();
+                loadIdentity();
+                applyCivilianLanguage();
+                await getMyComplaints();
+                renderComplaints();
+                applyUrlState();
+            } catch {
+                clearStoredSession();
+                redirectToLogin();
+            }
+        }
+
+        initializeCivilianAuth();
+    </script>
+</body>
+</html>

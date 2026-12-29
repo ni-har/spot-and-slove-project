@@ -71,6 +71,21 @@
             text-decoration: none;
         }
         .forgot-row a:hover { text-decoration: underline; }
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: -2px 0 17px;
+            color: var(--slate);
+            font-size: 12px;
+        }
+        .remember-row input { width: 16px; height: 16px; margin: 0; }
+        .login-error {
+            min-height: 18px;
+            margin: 0 0 12px;
+            color: #B91C1C;
+            font-size: 12px;
+        }
         .field { margin-bottom: 17px; }
         label {
             display: block;
@@ -170,7 +185,7 @@
         <a class="back-link" href="index.html">← Back</a>
         <h1>Welcome back</h1>
         <p class="subtitle">Sign in to continue to your account.</p>
-        <form>
+        <form id="login-form">
             <div class="field">
                 <label for="account-type">Select your account type</label>
                 <select class="select" id="account-type" name="role">
@@ -178,6 +193,7 @@
                     <option value="officer">Officer</option>
                     <option value="admin">Admin</option>
                 </select>
+                <p class="login-error" id="login-role-error" aria-live="polite"></p>
             </div>
             <div class="field">
                 <label for="email">Email or username</label>
@@ -187,10 +203,70 @@
                 <label for="password">Password</label>
                 <input class="input" id="password" name="password" type="password" autocomplete="current-password">
             </div>
+            <label class="remember-row">
+                <input id="remember-me" type="checkbox">
+                <span>Remember me</span>
+            </label>
             <div class="forgot-row"><a href="forgot-password.html">Forgot password?</a></div>
+            <p class="login-error" id="login-error" aria-live="polite"></p>
             <button class="button" type="submit">Sign in</button>
         </form>
         <p class="create-link">New here? <a href="register.html">Create an account</a></p>
     </main>
+    <script src="api.js"></script>
+    <script>
+        const loginForm = document.querySelector("#login-form");
+        const accountType = document.querySelector("#account-type");
+        const loginError = document.querySelector("#login-error");
+        const roleError = document.querySelector("#login-role-error");
+
+        function storeSession(token, expiresAt, remember) {
+            const session = JSON.stringify({ token, expiresAt });
+            sessionStorage.removeItem("ss_session");
+            localStorage.removeItem("ss_session");
+            (remember ? localStorage : sessionStorage).setItem("ss_session", session);
+        }
+
+        accountType.addEventListener("change", () => {
+            roleError.textContent = accountType.value === "civilian" ? "" : "Not available yet";
+        });
+
+        loginForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            loginError.textContent = "";
+            roleError.textContent = "";
+
+            if (accountType.value !== "civilian") {
+                roleError.textContent = "Not available yet";
+                accountType.focus();
+                return;
+            }
+
+            const email = document.querySelector("#email").value.trim();
+            const password = document.querySelector("#password").value;
+            if (!email || !password) {
+                loginError.textContent = "Enter your email and password.";
+                document.querySelector(!email ? "#email" : "#password").focus();
+                return;
+            }
+
+            try {
+                const session = await apiRequest("login", { email, password });
+                storeSession(session.token, session.expiresAt, document.querySelector("#remember-me").checked);
+                window.location.href = "dashboard.html";
+            } catch (error) {
+                const genericCredentials = ["INVALID_CREDENTIALS", "INVALID_EMAIL_OR_PASSWORD"];
+                if (genericCredentials.includes(error.message)) {
+                    loginError.textContent = "Email or password is incorrect.";
+                } else if (error.message === "ACCOUNT_NOT_VERIFIED") {
+                    loginError.textContent = "This account is not verified.";
+                } else if (error.message === "LOGIN_LIMITED") {
+                    loginError.textContent = "Too many sign-in attempts. Try again later.";
+                } else {
+                    loginError.textContent = error.message;
+                }
+            }
+        });
+    </script>
 </body>
 </html>
