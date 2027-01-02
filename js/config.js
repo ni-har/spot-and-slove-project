@@ -1,0 +1,5 @@
+export const EMERGENCY_NUMBER = "112";
+export const RECURRING_ISSUE_MIN_COUNT = 3;
+export const RECURRING_ISSUE_DAYS = 30;
+export const CURRENCY_LABEL = "USD";
+export const SLA_COMPLIANCE_TARGET_PERCENT = 90;

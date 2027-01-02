@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Officer workspace | Spot and Solve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <script type="module" src="/js/officer-shell.js"></script>
+  <script type="module" src="/js/router.js"></script>
+  <script type="module" src="/js/shortcuts.js"></script>
+  <script type="module" src="/js/session-timeout.js"></script>
+  <script type="module" src="/js/onboarding.js"></script>
+  <script type="module" src="/js/undo-toast.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app-view">Skip to content</a>
+  <div class="app-shell">
+    <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close navigation" tabindex="-1"></button>
+    <aside class="sidebar" id="sidebar" aria-label="Officer navigation">
+      <a class="brand" href="/officer/app.html#dashboard" aria-label="Spot and Solve dashboard">
+        <span class="brand-mark" aria-hidden="true">S&amp;S</span><span>Spot and Solve</span>
+      </a>
+      <button class="mobile-close" id="sidebar-close" type="button" aria-label="Close navigation">Close</button>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" data-route="dashboard" href="#dashboard">Dashboard</a>
+        <a class="nav-link" data-route="complaints" href="#complaints">Complaint status</a>
+        <a class="nav-link" data-route="analysis" href="#analysis">Report analysis</a>
+        <a class="nav-link" data-route="work-orders" href="#work-orders">Work orders</a>
+        <a class="nav-link" data-route="recurring" href="#recurring">Recurring issues</a>
+        <a class="nav-link" data-route="delays" href="#delays">Delay reasons</a>
+        <a class="nav-link" data-route="today" href="#today">Today's plan</a>
+        <a class="nav-link" data-route="handover" href="#handover">Shift handover</a>
+        <a class="nav-link" data-route="notifications" href="#notifications">Notifications</a>
+        <a class="nav-link" data-route="sla" href="#sla">SLA compliance</a>
+        <a class="nav-link" data-route="busiest" href="#busiest">Busiest days</a>
+        <a class="nav-link" data-route="search" href="#search">Search results</a>
+      </nav>
+      <nav class="sidebar-bottom" aria-label="Help and account navigation">
+        <a class="nav-link" data-route="reports" href="#reports">Reports centre</a>
+        <a class="nav-link" data-route="weekly" href="#weekly">Weekly summary</a>
+        <a class="nav-link" data-route="help" href="#help">Help and shortcuts</a>
+        <a class="nav-link" data-route="dashboard" href="#dashboard">Settings</a>
+      </nav>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="sidebar-open" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+        <div class="topbar-title">Officer Workspace</div>
+        <form class="global-search" role="search" aria-label="Global complaint search" id="global-search">
+          <label class="sr-only" for="global-search-input">Search complaints, notes, and pages</label>
+          <input id="global-search-input" type="search" placeholder="Reference, title, or note" autocomplete="off">
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-button" id="notification-button" type="button" aria-label="Notifications, 0 unread">
+            Notifications <span class="notification-count" id="notification-count" aria-live="polite" hidden>0</span>
+          </button>
+          <div class="profile-summary" aria-live="polite">
+            <strong id="profile-name">Officer</strong><span id="profile-categories">Loading categories</span>
+          </div>
+          <button class="secondary-button" id="show-shortcuts" type="button" aria-label="Show keyboard shortcuts">?</button>
+          <button class="logout-button" id="logout-button" type="button">Log out</button>
+        </div>
+      </header>
+      <section class="page-content" id="app-view" tabindex="-1" aria-live="polite"></section>
+      <footer class="demo-footer"><span>Demo data</span><span>Front-end only. No network connection required.</span></footer>
+    </main>
+  </div>
+  <div class="sr-only" id="global-live-region" aria-live="polite"></div>
+  <div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

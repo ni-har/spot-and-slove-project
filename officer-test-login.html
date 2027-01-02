@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Officer sign in | Spot and Solve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="brand" href="/officer-test-login.html" aria-label="Spot and Solve officer test sign in">
+        <span class="brand-mark" aria-hidden="true">S&amp;S</span>
+        <span>Spot and Solve</span>
+      </a>
+      <h1 id="login-title">Officer sign in</h1>
+      <p>Temporary sign-in for the officer workspace prototype.</p>
+
+      <form class="login-form" id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="form-control" id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Sign in as officer</button>
+      </form>
+
+      <p class="login-demo">
+        Officer demo account (all categories): <strong>officer1@example.test</strong><br>
+        Password: <strong>OfficerDemo!123</strong>
+      </p>
+      <p class="login-demo">
+        Officer demo account (water and waste): <strong>officer2@example.test</strong><br>
+        Password: <strong>OfficerDemo!123</strong>
+      </p>
+      <p class="login-demo">Temporary test page only. Replace it with the team login before deployment.</p>
+      <button class="secondary-button" id="reset-demo-data" type="button">Reset demo data</button>
+    </section>
+  </main>
+</body>
+</html>
